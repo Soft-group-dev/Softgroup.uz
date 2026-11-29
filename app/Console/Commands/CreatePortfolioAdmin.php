@@ -18,7 +18,7 @@ class CreatePortfolioAdmin extends Command
     {
         $email = Str::lower(trim((string) ($this->argument('email') ?? $this->ask('Email'))));
         $name = trim((string) $this->ask('Name'));
-        $password = (string) $this->secret('Password (at least 12 characters)');
+        $password = (string) $this->secret('Password');
         $confirmation = (string) $this->secret('Repeat password');
 
         $validator = Validator::make(
@@ -26,7 +26,7 @@ class CreatePortfolioAdmin extends Command
             [
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-                'password' => ['required', 'confirmed', 'min:12', Password::defaults()],
+                'password' => ['required', 'confirmed', Password::default()],
             ],
         );
 

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'admin_password' => env('PORTFOLIO_ADMIN_PASSWORD'),
+
     'profile' => [
         'translations' => [
             'hero_first' => 'text', 'hero_second' => 'text', 'hero_intro' => 'textarea',
