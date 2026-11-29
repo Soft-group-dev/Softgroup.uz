@@ -2,26 +2,86 @@
 
 use App\Enums\PortfolioSection;
 use App\Models\PortfolioEntry;
+use App\Models\PortfolioProfile;
 use Database\Seeders\PortfolioSeeder;
+use Database\Seeders\SoftgroupSeeder;
 
-test('renders the original portfolio in the requested language', function (string $url, string $language, string $heading, string $workUrl) {
+test('renders the Softgroup company website in the requested language', function (string $url, string $language, string $heading, string $workUrl) {
     $this->seed(PortfolioSeeder::class);
 
     $this->get($url)->assertOk()
         ->assertSee('lang="'.$language.'"', false)
         ->assertSeeText($heading)
-        ->assertSee($workUrl);
+        ->assertSee($workUrl)
+        ->assertSee('data-src="'.asset('media/softgroup-layers.mp4').'"', false)
+        ->assertSee('href="#service-2"', false)
+        ->assertSee('id="service-2"', false)
+        ->assertSeeInOrder([
+            '<li data-hero-lift>PHP</li>',
+            '<li data-hero-lift>Laravel</li>',
+            '<li data-hero-lift>PostgreSQL</li>',
+            '<li data-hero-lift>Vue</li>',
+            '<li data-hero-lift>Python</li>',
+        ], false)
+        ->assertSee('https://t.me/azimov_Yusuf')
+        ->assertSee('"@type":"Organization"', false)
+        ->assertDontSee('src="'.route('portfolio.photo.show').'"', false);
 })->with([
-    'default Uzbek' => ['/', 'uz', 'KELAJAKNI', '/work/grantform'],
-    'English' => ['/en', 'en', 'BUILDING', '/en/work/grantform'],
-    'Russian' => ['/ru', 'ru', 'СТРОЮ', '/ru/work/grantform'],
+    'default Uzbek' => ['/', 'uz', 'Biznes uchun', '/work/grantform'],
+    'English' => ['/en', 'en', 'Software built', '/en/work/grantform'],
+    'Russian' => ['/ru', 'ru', 'ИТ-решения', '/ru/work/grantform'],
 ]);
+
+test('rebrands an existing site while retaining its projects and uploaded files', function () {
+    $profile = PortfolioProfile::create([
+        'id' => PortfolioProfile::SINGLETON_ID,
+        'details' => [
+            'name' => 'Old site',
+            'email' => 'contact@example.test',
+            'logo_path' => 'portfolio/logos/custom.png',
+            'resume_path' => 'portfolio/resumes/current.pdf',
+            'about_photo_path' => 'portfolio/profile-photos/current.jpg',
+        ],
+    ]);
+    $project = PortfolioEntry::create([
+        'section' => PortfolioSection::Projects,
+        'slug' => 'my-project',
+        'translations' => ['en' => ['name' => 'My project']],
+    ]);
+    $milestone = PortfolioEntry::create([
+        'section' => PortfolioSection::Journey,
+        'translations' => ['en' => ['name' => 'Personal milestone']],
+    ]);
+
+    $this->seed(SoftgroupSeeder::class);
+    $this->seed(SoftgroupSeeder::class);
+
+    $profile->refresh();
+    expect($profile->details)->toMatchArray([
+        'name' => 'Softgroup',
+        'email' => 'contact@example.test',
+        'logo_path' => 'portfolio/logos/custom.png',
+        'resume_path' => 'portfolio/resumes/current.pdf',
+        'about_photo_path' => 'portfolio/profile-photos/current.jpg',
+        'resume_visible' => false,
+        'about_photo_visible' => false,
+    ]);
+    expect($project->refresh()->is_active)->toBeTrue();
+    expect($milestone->refresh()->is_active)->toBeFalse();
+    expect(PortfolioEntry::query()->where('section', PortfolioSection::Journey)->active()->count())->toBe(4);
+    $this->get('/en')->assertOk()->assertSeeText('Discovery')->assertDontSeeText('Personal milestone');
+    $this->get('/en/work/my-project')->assertOk()->assertSeeText('My project · Softgroup');
+});
 
 test('keeps the project slug when changing languages', function () {
     $this->seed(PortfolioSeeder::class);
 
     $this->get('/ru/work/grantform')->assertOk()
         ->assertSeeText('Приложение для обработки заявок')
+        ->assertSee('href="'.route('ru.home').'#work"', false)
+        ->assertSee('class="studio-nav" data-studio-nav', false)
+        ->assertSee('class="studio-footer"', false)
+        ->assertSee('https://t.me/azimov_Yusuf')
         ->assertSee('/en/work/grantform')
         ->assertSee('/ru/work/gentree');
 });

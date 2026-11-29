@@ -12,7 +12,7 @@ import type { NavItem } from '@/types';
 
 export function NavMain({
     items,
-    label = 'Platform',
+    label,
     lang,
     fullPage = false,
 }: {
@@ -25,9 +25,10 @@ export function NavMain({
 
     return (
         <SidebarGroup className="px-2 py-0" lang={lang}>
-            <SidebarGroupLabel>{label}</SidebarGroupLabel>
+            {label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
             <SidebarMenu>
                 {items.map((item) => {
+                    const active = isCurrentUrl(item.href);
                     const content = (
                         <>
                             {item.icon && <item.icon />}
@@ -39,7 +40,8 @@ export function NavMain({
                         <SidebarMenuItem key={item.title}>
                             <SidebarMenuButton
                                 asChild
-                                isActive={isCurrentUrl(item.href)}
+                                isActive={active}
+                                aria-current={active ? 'page' : undefined}
                                 tooltip={{ children: item.title }}
                             >
                                 {fullPage ? (

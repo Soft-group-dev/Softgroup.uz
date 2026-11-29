@@ -3,7 +3,7 @@
 <div @class([
     'relative overflow-hidden bg-obsidian',
     'aspect-video rounded-xl border border-emerald/60' => $detailed,
-    'aspect-[16/10] rounded-t-xl' => !$detailed,
+    'studio-project-art' => !$detailed,
     'project-gallery-fallback' => $detailed && $hasCarousel,
 ])
     @if ($hasCarousel) data-gallery-track @endif>
@@ -15,26 +15,20 @@
                 <a href="{{ $image }}" data-gallery-expand class="block size-full cursor-zoom-in">
             @endif
             <img src="{{ $image }}" alt="{{ $detailed ? __('portfolio.project_image', ['name' => $name, 'number' => $loop->iteration]) : '' }}"
-                @class(['size-full', 'object-contain' => $detailed, 'object-cover' => !$detailed])
+                class="size-full object-cover"
                 @if (!$detailed || !$loop->first) loading="lazy" @endif decoding="async">
             @if ($detailed)
                 </a>
             @endif
         </div>
     @empty
-        <div class="absolute inset-0 bg-linear-to-br from-emerald to-forest" aria-hidden="true"><div class="grid-lines absolute inset-0"></div></div>
+        <div class="studio-project-placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
     @endforelse
 
-    @if ($hasCarousel)
+    @if ($detailed && $hasCarousel)
         <div data-gallery-controls hidden class="absolute right-2 bottom-2 z-20 flex gap-1.5">
-            @if ($detailed)
-                <button type="button" data-gallery-step="-1" class="gallery-button" aria-label="{{ __('portfolio.gallery_previous') }}"><span aria-hidden="true">‹</span></button>
-                <button type="button" data-gallery-step="1" class="gallery-button" aria-label="{{ __('portfolio.gallery_next') }}"><span aria-hidden="true">›</span></button>
-            @endif
-            <button type="button" data-gallery-pause class="gallery-button group/pause motion-reduce:hidden" aria-label="{{ __('portfolio.gallery_pause') }}" aria-pressed="false">
-                <span class="group-aria-pressed/pause:hidden" aria-hidden="true">Ⅱ</span>
-                <span class="hidden group-aria-pressed/pause:inline" aria-hidden="true">▶</span>
-            </button>
+            <button type="button" data-gallery-step="-1" class="gallery-button" aria-label="{{ __('portfolio.gallery_previous') }}"><span aria-hidden="true">‹</span></button>
+            <button type="button" data-gallery-step="1" class="gallery-button" aria-label="{{ __('portfolio.gallery_next') }}"><span aria-hidden="true">›</span></button>
         </div>
     @endif
 

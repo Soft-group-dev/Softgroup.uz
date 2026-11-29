@@ -11,6 +11,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class ResumeController
@@ -19,7 +20,23 @@ class ResumeController
     {
         $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
 
-        return view('portfolio-admin.resume', ['resumeUrl' => $profile->resumeUrl()]);
+        return view('portfolio-admin.resume', [
+            'resumeUrl' => $profile->resumePath() !== null ? route('portfolio-admin.resume.download') : $profile->resumeUrl(),
+            'resumeVisible' => $profile->resumeVisible(),
+        ]);
+    }
+
+    public function downloadPublic(): StreamedResponse
+    {
+        $profile = PortfolioProfile::findOrFail(PortfolioProfile::SINGLETON_ID);
+        abort_unless($profile->resumeVisible(), 404);
+
+        return $this->downloadFile($profile);
+    }
+
+    public function download(): StreamedResponse
+    {
+        return $this->downloadFile(PortfolioProfile::findOrFail(PortfolioProfile::SINGLETON_ID));
     }
 
     public function update(Request $request): RedirectResponse
@@ -51,6 +68,20 @@ class ResumeController
         return to_route('portfolio-admin.resume.edit')->with('status', __('admin.saved'));
     }
 
+    public function updateVisibility(Request $request): RedirectResponse
+    {
+        $request->validate(['visible' => ['required', 'boolean']], attributes: ['visible' => __('admin.visibility')]);
+        $profile = PortfolioProfile::firstOrCreate(['id' => PortfolioProfile::SINGLETON_ID]);
+        $visible = $request->boolean('visible');
+
+        DB::transaction(function () use ($profile, $visible): void {
+            $lockedProfile = PortfolioProfile::query()->lockForUpdate()->findOrFail($profile->id);
+            $lockedProfile->update(['details' => array_replace($lockedProfile->details, ['resume_visible' => $visible])]);
+        }, 3);
+
+        return to_route('portfolio-admin.resume.edit')->with('status', __('admin.saved'));
+    }
+
     public function destroy(): RedirectResponse
     {
         $previous = $this->replaceResume(null);
@@ -59,6 +90,20 @@ class ResumeController
         }
 
         return to_route('portfolio-admin.resume.edit')->with('status', __('admin.deleted'));
+    }
+
+    private function downloadFile(PortfolioProfile $profile): StreamedResponse
+    {
+        $path = $profile->resumePath();
+        $disk = Storage::disk('local');
+
+        abort_unless($path !== null && $disk->exists($path), 404);
+
+        return $disk->download($path, 'resume.'.pathinfo($path, PATHINFO_EXTENSION), [
+            'Cache-Control' => 'private, no-store',
+            'Content-Type' => 'application/octet-stream',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     private function replaceResume(?string $path): ?string

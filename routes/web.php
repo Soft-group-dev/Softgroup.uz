@@ -6,6 +6,7 @@ use App\Http\Controllers\PortfolioAdmin\EntryController;
 use App\Http\Controllers\PortfolioAdmin\ProfileController;
 use App\Http\Controllers\PortfolioAdmin\ResumeController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PortfolioLogoController;
 use App\Http\Controllers\PortfolioPhotoController;
 use App\Http\Middleware\FullPageNavigation;
 use App\Http\Middleware\SetPortfolioLocale;
@@ -25,8 +26,10 @@ foreach (PortfolioLocale::cases() as $locale) {
 
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [PortfolioController::class, 'robots'])->name('robots');
-Route::get('/resume', [PortfolioController::class, 'downloadResume'])->name('portfolio.resume.download');
+Route::get('/resume', [ResumeController::class, 'downloadPublic'])->name('portfolio.resume.download');
 Route::get('/about-photo', [PortfolioPhotoController::class, 'show'])->name('portfolio.photo.show');
+Route::get('/logo', [PortfolioLogoController::class, 'show'])->name('portfolio.logo.show');
+Route::get('/work/{slug}/download/{platform}', [PortfolioController::class, 'downloadApplication'])->name('portfolio.application.download');
 
 Route::prefix('admin')->name('portfolio-admin.')->middleware(SetPortfolioLocale::class)->group(function (): void {
     Route::get('/login', fn () => to_route('login'))->name('login');
@@ -35,11 +38,16 @@ Route::prefix('admin')->name('portfolio-admin.')->middleware(SetPortfolioLocale:
     Route::middleware(['auth', 'can:manage-portfolio', FullPageNavigation::class])->group(function (): void {
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::patch('/profile/sections/{section}', [ProfileController::class, 'updateSectionVisibility'])->name('profile.sections.update');
         Route::get('/profile/photo', [PortfolioPhotoController::class, 'preview'])->name('profile.photo.preview');
         Route::put('/profile/photo', [PortfolioPhotoController::class, 'update'])->name('profile.photo.update');
+        Route::put('/profile/logo', [PortfolioLogoController::class, 'update'])->name('profile.logo.update');
+        Route::delete('/profile/logo', [PortfolioLogoController::class, 'destroy'])->name('profile.logo.destroy');
         Route::put('/', [ProfileController::class, 'update'])->name('profile.legacy-update');
         Route::get('/resume', [ResumeController::class, 'edit'])->name('resume.edit');
+        Route::get('/resume/download', [ResumeController::class, 'download'])->name('resume.download');
         Route::put('/resume', [ResumeController::class, 'update'])->name('resume.update');
+        Route::patch('/resume/visibility', [ResumeController::class, 'updateVisibility'])->name('resume.visibility.update');
         Route::delete('/resume', [ResumeController::class, 'destroy'])->name('resume.destroy');
         Route::delete('/projects/{entry}/images', [EntryController::class, 'destroyImage'])->name('projects.images.destroy');
 

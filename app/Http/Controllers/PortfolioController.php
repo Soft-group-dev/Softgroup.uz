@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\PortfolioLocale;
 use App\Enums\PortfolioSection;
+use App\Enums\ProjectApplicationPlatform;
 use App\Models\PortfolioEntry;
 use App\Models\PortfolioProfile;
 use Illuminate\Contracts\View\View;
@@ -15,9 +16,12 @@ class PortfolioController extends Controller
 {
     public function home(): View
     {
+        $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
+
         return view('portfolio.home', [
             'locale' => PortfolioLocale::from(app()->getLocale()),
-            'site' => $this->profile(),
+            'site' => $this->site($profile),
+            'homeSections' => $profile->sectionVisibility(),
             'entries' => PortfolioEntry::query()->active()->ordered()->get()->groupBy(fn (PortfolioEntry $entry) => $entry->section->value),
         ]);
     }
@@ -29,9 +33,12 @@ class PortfolioController extends Controller
 
         abort_if($index === false, 404);
 
+        $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
+
         return view('portfolio.project', [
             'locale' => PortfolioLocale::from(app()->getLocale()),
-            'site' => $this->profile(),
+            'site' => $this->site($profile),
+            'homeSections' => $profile->sectionVisibility(),
             'entry' => $projects[$index],
             'next' => $projects[($index + 1) % $projects->count()],
         ]);
@@ -47,14 +54,22 @@ class PortfolioController extends Controller
         return response()->view('portfolio.sitemap', ['urls' => $urls], 200, ['Content-Type' => 'application/xml']);
     }
 
-    public function downloadResume(): StreamedResponse
+    public function downloadApplication(string $slug, ProjectApplicationPlatform $platform): StreamedResponse
     {
-        $path = PortfolioProfile::find(PortfolioProfile::SINGLETON_ID)?->resumePath();
-        $disk = Storage::disk('local');
+        $project = PortfolioEntry::query()->active()
+            ->where('section', PortfolioSection::Projects)
+            ->where('slug', $slug)
+            ->firstOrFail();
+        abort_unless($project->projectSectionVisible('downloads'), 404);
 
+        $path = $project->application($platform)['path'];
+        $disk = Storage::disk('local');
         abort_unless($path !== null && $disk->exists($path), 404);
 
-        return $disk->download($path, 'resume.'.pathinfo($path, PATHINFO_EXTENSION), [
+        $name = $slug.'-'.$platform->value.'.'.pathinfo($path, PATHINFO_EXTENSION);
+
+        return $disk->download($path, $name, [
+            'Cache-Control' => 'private, no-store',
             'Content-Type' => 'application/octet-stream',
             'X-Content-Type-Options' => 'nosniff',
         ]);
@@ -69,14 +84,13 @@ class PortfolioController extends Controller
         ]);
     }
 
-    /** @return array<string, bool|string|null> */
-    private function profile(): array
+    /** @return array<string, bool|string|array{html: string}|null> */
+    private function site(PortfolioProfile $profile): array
     {
-        $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
-
         return array_replace($profile->localized(), [
-            'resume' => $profile->resumeUrl(),
+            'resume' => $profile->resumeVisible() ? $profile->resumeUrl() : null,
             'about_photo' => $profile->aboutPhotoVisible() ? route('portfolio.photo.show') : null,
+            'logo' => $profile->logoUrl(),
         ]);
     }
 }

@@ -1,62 +1,52 @@
 {
     "profile": {
         "details": {
-            "name": "Yusuf Developer",
-            "short": "YUSUF.",
+            "name": "Softgroup",
+            "short": "Softgroup",
+            "brand": "softgroup",
             "email": null,
             "github": "https://github.com/Tabascoussef",
             "linkedin": null,
             "resume": null,
+            "about_photo_visible": false,
             "time_zone": "Asia/Tashkent"
         },
         "translations": {
             "uz": {
-                "hero_first": "KELAJAKNI",
-                "hero_second": "QURAMAN.",
-                "hero_intro": "Men Yusufman. Dasturiy ta’minot muhandisi sifatida puxta o‘ylangan raqamli mahsulotlar yarataman va intellektual tizimlarni o‘rganaman.",
+                "hero_first": "Biznes uchun",
+                "hero_second": "dasturiy yechimlar.",
+                "hero_intro": "Softgroup biznes va tashkilotlar uchun veb-platformalar yaratadi, ish jarayonlarini avtomatlashtiradi va sun’iy intellektni amaliy vazifalarga tatbiq etadi.",
                 "location": "O‘zbekiston",
-                "status": "Takliflarga ochiqman",
-                "about_title": "Avvalo muhandisman. O‘rganishda davom etyapman.",
-                "about_first": "Qo‘qon universitetining Andijon filialida kompyuter injiniringi yo‘nalishida o‘qiyman. Veb-platformalar, boshqaruv panellari, ta’lim tizimlari va avtomatlashtirish vositalarini yaratganman.",
-                "about_second": "Asosiy tajribam Laravel va PHP, Vue, PostgreSQL, API ishlab chiqish va amaliy foydalanishga tayyor arxitekturani qamrab oladi. Hozir Python, sun’iy intellekt, axborot qidirish tizimlari va intellektual agentlarni o‘rganyapman.",
-                "award_event": "TECH4REGION AI Hakatoni, 2025",
-                "award_title": "Birinchi o‘rin.",
-                "award_text": "Besh kishilik jamoa tarkibida g‘olib bo‘ldik.",
-                "contact_first": "BIROR G‘OYA",
-                "contact_second": "BORMI?",
-                "seo_description": "Laravel yordamida raqamli mahsulotlar yaratuvchi va intellektual tizimlarni o‘rganuvchi dasturiy ta’minot muhandisi."
+                "about_title": "Softgroup haqida",
+                "about_first": "Biz saytlar, boshqaruv panellari va ichki tizimlarni kundalik ish jarayonlaringizga moslab yaratamiz. Ishni vazifani tushunishdan boshlaymiz va dasturdan kim, qanday foydalanishini hisobga olamiz.",
+                "about_second": "Loyihani rejalashtirish, ishlab chiqish va sinovdan o‘tkazishdan boshlab ishga tushirishgacha olib boramiz. Tayyor tizimni boshqarish va kengaytirish oson bo‘lishiga e’tibor beramiz.",
+                "contact_first": "Loyihangizni",
+                "contact_second": "muhokama qilaylik.",
+                "seo_description": "Softgroup O‘zbekistonda veb-platformalar, biznes jarayonlarini avtomatlashtirish va sun’iy intellekt yechimlarini ishlab chiqadi."
             },
             "en": {
-                "hero_first": "BUILDING",
-                "hero_second": "WHAT'S NEXT.",
-                "hero_intro": "I'm Yusuf — a software engineer building thoughtful digital products and exploring intelligent systems.",
+                "hero_first": "Software built",
+                "hero_second": "for your business.",
+                "hero_intro": "Softgroup builds web platforms, automates workflows, and applies AI to practical problems for businesses and organizations.",
                 "location": "Uzbekistan",
-                "status": "Open to opportunities",
-                "about_title": "Engineer first. Still growing.",
-                "about_first": "I'm a Computer Engineering student at Kokand University, Andijan Branch. I've built web platforms, dashboards, academic systems and automation tools.",
-                "about_second": "My foundation is Laravel and PHP, Vue, PostgreSQL, API development and production-minded architecture. I'm now expanding into Python, AI, retrieval systems and intelligent agents.",
-                "award_event": "TECH4REGION AI Hackathon, 2025",
-                "award_title": "First place.",
-                "award_text": "Won as part of a five-member team.",
-                "contact_first": "HAVE SOMETHING",
-                "contact_second": "IN MIND?",
-                "seo_description": "Software engineer building thoughtful digital products with Laravel and exploring intelligent systems."
+                "about_title": "About Softgroup",
+                "about_first": "We build websites, dashboards, and internal systems around the way your organization works. We start by understanding the problem and the people who will use the software.",
+                "about_second": "We take projects from planning and development through testing and launch, with a focus on making the finished system easy to manage and extend.",
+                "contact_first": "Let’s talk about",
+                "contact_second": "your project.",
+                "seo_description": "Softgroup develops web platforms, business automation, and AI solutions for businesses and organizations in Uzbekistan."
             },
             "ru": {
-                "hero_first": "СТРОЮ",
-                "hero_second": "БУДУЩЕЕ.",
-                "hero_intro": "Я Юсуф, инженер-программист. Создаю продуманные цифровые продукты и изучаю интеллектуальные системы.",
+                "hero_first": "ИТ-решения",
+                "hero_second": "для бизнеса.",
+                "hero_intro": "Softgroup разрабатывает веб-платформы, автоматизирует рабочие процессы и применяет ИИ для решения практических задач бизнеса и организаций.",
                 "location": "Узбекистан",
-                "status": "Открыт к предложениям",
-                "about_title": "Прежде всего инженер. Продолжаю расти.",
-                "about_first": "Я учусь по направлению компьютерной инженерии в Андижанском филиале Кокандского университета. Разрабатывал веб-платформы, панели управления, образовательные системы и инструменты автоматизации.",
-                "about_second": "Моя база — Laravel и PHP, Vue, PostgreSQL, разработка API и проектирование архитектуры для реальной эксплуатации. Сейчас изучаю Python, искусственный интеллект, поисковые системы и интеллектуальных агентов.",
-                "award_event": "Хакатон TECH4REGION AI, 2025",
-                "award_title": "Первое место.",
-                "award_text": "Одержали победу в команде из пяти человек.",
-                "contact_first": "ЕСТЬ",
-                "contact_second": "ИДЕЯ?",
-                "seo_description": "Инженер-программист. Создаю продуманные цифровые продукты на Laravel и изучаю интеллектуальные системы."
+                "about_title": "О компании Softgroup",
+                "about_first": "Мы создаём сайты, панели управления и внутренние системы с учётом того, как работает ваша организация. Начинаем с задачи и потребностей людей, которые будут пользоваться продуктом.",
+                "about_second": "Мы ведём проект от планирования и разработки до тестирования и запуска. Продумываем, как готовую систему будет проще поддерживать и развивать.",
+                "contact_first": "Обсудим",
+                "contact_second": "ваш проект.",
+                "seo_description": "Softgroup разрабатывает веб-платформы, решения для автоматизации бизнеса и продукты с ИИ в Узбекистане."
             }
         }
     },
@@ -600,19 +590,19 @@
             "details": {},
             "translations": {
                 "uz": {
-                    "when": "Sana aniqlanmoqda",
-                    "name": "Kompyuter injiniringi",
-                    "text": "Qo‘qon universitetining Andijon filialida o‘qiyman."
+                    "when": "01",
+                    "name": "Vazifani aniqlash",
+                    "text": "Maqsad, foydalanuvchilar va mavjud ish jarayonlarini o‘rganib, loyiha ko‘lamini kelishib olamiz."
                 },
                 "en": {
-                    "name": "Computer Engineering",
-                    "when": "TBC",
-                    "text": "Studying at Kokand University, Andijan Branch."
+                    "when": "01",
+                    "name": "Discovery",
+                    "text": "We clarify the goals, users, and existing workflows, then agree on the project scope."
                 },
                 "ru": {
-                    "when": "Дата уточняется",
-                    "name": "Компьютерная инженерия",
-                    "text": "Учусь в Андижанском филиале Кокандского университета."
+                    "when": "01",
+                    "name": "Постановка задачи",
+                    "text": "Уточняем цели, потребности пользователей и текущие процессы, затем согласуем объём работ."
                 }
             }
         },
@@ -622,19 +612,19 @@
             "details": {},
             "translations": {
                 "uz": {
-                    "when": "Sana aniqlanmoqda",
-                    "name": "Laravel va full-stack dasturlash",
-                    "text": "Veb-platformalar, boshqaruv panellari, ta’lim tizimlari va avtomatlashtirish vositalari."
+                    "when": "02",
+                    "name": "Loyihalash",
+                    "text": "Asosiy funksiyalar, interfeys va tizim tuzilishini rejalashtiramiz."
                 },
                 "en": {
-                    "name": "Laravel & full-stack work",
-                    "when": "TBC",
-                    "text": "Web platforms, dashboards, academic systems and automation tools."
+                    "when": "02",
+                    "name": "Design",
+                    "text": "We plan the core features, interface, and technical architecture."
                 },
                 "ru": {
-                    "when": "Дата уточняется",
-                    "name": "Laravel и фулстек-разработка",
-                    "text": "Веб-платформы, панели управления, образовательные системы и инструменты автоматизации."
+                    "when": "02",
+                    "name": "Проектирование",
+                    "text": "Планируем основные функции, интерфейс и техническую архитектуру."
                 }
             }
         },
@@ -644,19 +634,19 @@
             "details": {},
             "translations": {
                 "uz": {
-                    "when": "2025",
-                    "name": "TECH4REGION AI Hakatoni",
-                    "text": "Besh kishilik jamoa tarkibida birinchi o‘rinni egalladik."
+                    "when": "03",
+                    "name": "Ishlab chiqish va sinov",
+                    "text": "Funksiyalarni bosqichma-bosqich yaratamiz, tekshiramiz va fikr-mulohaza asosida takomillashtiramiz."
                 },
                 "en": {
-                    "name": "TECH4REGION AI Hackathon",
-                    "when": "2025",
-                    "text": "First place as part of a five-member team."
+                    "when": "03",
+                    "name": "Development and testing",
+                    "text": "We build and test features in stages, then refine them based on feedback."
                 },
                 "ru": {
-                    "when": "2025",
-                    "name": "Хакатон TECH4REGION AI",
-                    "text": "Первое место в команде из пяти человек."
+                    "when": "03",
+                    "name": "Разработка и тестирование",
+                    "text": "Поэтапно создаём и проверяем функции, затем дорабатываем их по обратной связи."
                 }
             }
         },
@@ -666,41 +656,19 @@
             "details": {},
             "translations": {
                 "uz": {
-                    "when": "Hozir",
-                    "name": "Sun’iy intellekt bo‘yicha tajribalar",
-                    "text": "Python, axborot qidirish tizimlari va intellektual agentlar."
+                    "when": "04",
+                    "name": "Ishga tushirish",
+                    "text": "Tizimni ishga tushiramiz va undan foydalanish hamda uni boshqarish bo‘yicha yo‘l-yo‘riq beramiz."
                 },
                 "en": {
-                    "name": "AI experimentation",
-                    "when": "Now",
-                    "text": "Python, retrieval systems and intelligent agents."
+                    "when": "04",
+                    "name": "Launch",
+                    "text": "We deploy the system and explain how to use and manage it."
                 },
                 "ru": {
-                    "when": "Сейчас",
-                    "name": "Эксперименты с ИИ",
-                    "text": "Python, поисковые системы и интеллектуальные агенты."
-                }
-            }
-        },
-        {
-            "section": "journey",
-            "position": 50,
-            "details": {},
-            "translations": {
-                "uz": {
-                    "when": "Keyingi bosqich",
-                    "name": "Sun’iy intellekt muhandisligi",
-                    "text": "Mustahkam muhandislik asosida intellektual tizimlar yaratish."
-                },
-                "en": {
-                    "name": "AI Engineering",
-                    "when": "Next",
-                    "text": "Building intelligent systems on a solid engineering base."
-                },
-                "ru": {
-                    "when": "Далее",
-                    "name": "Инженерия ИИ",
-                    "text": "Разработка интеллектуальных систем на прочной инженерной основе."
+                    "when": "04",
+                    "name": "Запуск",
+                    "text": "Запускаем систему и объясняем, как пользоваться ею и управлять."
                 }
             }
         },

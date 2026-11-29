@@ -23,9 +23,9 @@ test('manages a single downloadable resume file', function () {
     $originalPath = $profile->resumePath();
     $disk->assertExists($originalPath);
     $this->get('/')->assertOk()
-        ->assertSeeInOrder(['id="home"', 'href="'.$downloadUrl.'" download', 'Rezyumeni yuklab olish', 'id="about"'], false);
-    $this->get('/en')->assertOk()->assertSeeText('Download resume');
-    $this->get('/ru')->assertOk()->assertSeeText('Скачать резюме');
+        ->assertSeeInOrder(['id="home"', 'href="'.$downloadUrl.'" download', 'Kompaniya profilini yuklab olish', 'id="about"'], false);
+    $this->get('/en')->assertOk()->assertSeeText('Download company profile');
+    $this->get('/ru')->assertOk()->assertSeeText('Скачать профиль компании');
     $this->get($downloadUrl)->assertDownload('resume.pdf')->assertHeader('X-Content-Type-Options', 'nosniff');
 
     $this->post($editUrl, ['_method' => 'PUT', 'resume' => UploadedFile::fake()->createWithContent('updated.pdf', $replacement)])
@@ -40,7 +40,7 @@ test('manages a single downloadable resume file', function () {
 
     $disk->assertMissing($updatedPath);
     $this->get($downloadUrl)->assertNotFound();
-    $this->get('/')->assertOk()->assertDontSee($downloadUrl)->assertDontSeeText('Rezyumeni yuklab olish');
+    $this->get('/')->assertOk()->assertDontSee($downloadUrl)->assertDontSeeText('Kompaniya profilini yuklab olish');
 });
 
 test('rejects an unsupported resume upload', function () {
@@ -57,6 +57,50 @@ test('rejects an unsupported resume upload', function () {
     $this->get(route('portfolio.resume.download'))->assertNotFound();
 });
 
+test('hides the public resume without removing the administrator download', function () {
+    $disk = Storage::fake('local');
+    $path = 'portfolio/resumes/current.pdf';
+    $disk->put($path, "%PDF-1.4\nResume\n%%EOF");
+    PortfolioProfile::create(['id' => PortfolioProfile::SINGLETON_ID, 'details' => ['resume_path' => $path]]);
+    $editUrl = route('portfolio-admin.resume.edit');
+    $visibilityUrl = route('portfolio-admin.resume.visibility.update');
+    $publicUrl = route('portfolio.resume.download');
+    $adminUrl = route('portfolio-admin.resume.download');
+    $admin = User::factory()->create(['is_admin' => true]);
+
+    $this->get('/en')->assertOk()->assertSee('href="'.$publicUrl.'" download', false);
+    $this->actingAs($admin)->get($editUrl)->assertOk()
+        ->assertSee('role="switch"', false)->assertSee($visibilityUrl);
+
+    $this->post($visibilityUrl, ['_method' => 'PATCH', 'visible' => '0'])->assertRedirect($editUrl);
+
+    $this->get('/en')->assertOk()->assertDontSee($publicUrl);
+    $this->get($publicUrl)->assertNotFound();
+    $this->get($editUrl)->assertOk()->assertSee('href="'.$adminUrl.'"', false);
+    $this->get($adminUrl)->assertDownload('resume.pdf');
+    $disk->assertExists($path);
+
+    $this->post($visibilityUrl, ['_method' => 'PATCH', 'visible' => '1'])->assertRedirect($editUrl);
+
+    $this->get('/en')->assertOk()->assertSee('href="'.$publicUrl.'" download', false);
+    $this->get($publicUrl)->assertDownload('resume.pdf');
+});
+
+test('applies resume visibility to an existing external resume link', function () {
+    $link = 'https://example.test/resume.pdf';
+    PortfolioProfile::create(['id' => PortfolioProfile::SINGLETON_ID, 'details' => ['resume' => $link]]);
+    $editUrl = route('portfolio-admin.resume.edit');
+    $visibilityUrl = route('portfolio-admin.resume.visibility.update');
+
+    $this->get('/en')->assertOk()->assertSee($link);
+
+    $this->actingAs(User::factory()->create(['is_admin' => true]))
+        ->patch($visibilityUrl, ['visible' => '0'])->assertRedirect($editUrl);
+
+    $this->get('/en')->assertOk()->assertDontSee($link);
+    $this->get($editUrl)->assertOk()->assertSee($link);
+});
+
 test('forbids members from changing the resume', function () {
     $member = User::factory()->create();
     $editUrl = route('portfolio-admin.resume.edit');
@@ -65,4 +109,6 @@ test('forbids members from changing the resume', function () {
     $this->get($editUrl)->assertForbidden();
     $this->put($editUrl)->assertForbidden();
     $this->delete($editUrl)->assertForbidden();
+    $this->patch(route('portfolio-admin.resume.visibility.update'), ['visible' => '0'])->assertForbidden();
+    $this->get(route('portfolio-admin.resume.download'))->assertForbidden();
 });

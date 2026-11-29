@@ -20,6 +20,7 @@ test('authenticated users can visit the dashboard', function () {
     $response = $this->get(route('dashboard'));
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('dashboard')
+        ->where('logoUrl', asset('softgroup-logo.png'))
         ->where('portfolioAdmin', null));
 });
 
@@ -31,11 +32,23 @@ test('administrators see the portfolio management sections on the dashboard', fu
         ->assertInertia(fn (Assert $page) => $page
             ->component('dashboard')
             ->where('portfolioAdmin.profile', 'Sayt sozlamalari')
-            ->where('portfolioAdmin.resume', 'Rezyume')
+            ->where('portfolioAdmin.resume', 'Kompaniya profili')
             ->where('portfolioAdmin.sections', [
                 ['id' => 'projects', 'title' => 'Loyihalar'],
-                ['id' => 'skills', 'title' => 'Ko‘nikmalar guruhlari'],
-                ['id' => 'journey', 'title' => 'Faoliyat'],
+                ['id' => 'skills', 'title' => 'Texnologiyalar'],
+                ['id' => 'journey', 'title' => 'Ish jarayoni'],
                 ['id' => 'principles', 'title' => 'Tamoyillar'],
             ]));
+});
+
+test('the dashboard and portfolio administration share the appearance preference', function () {
+    $admin = User::factory()->create(['is_admin' => true]);
+    $settings = route('portfolio-admin.profile.edit');
+
+    $this->actingAs($admin)->get(route('dashboard'))->assertOk()->assertSee('class="dark"', false);
+    $this->get($settings)->assertOk()->assertSee('class="dark"', false)->assertSee('admin-mobile-nav', false);
+
+    $this->withUnencryptedCookie('appearance', 'light')->get($settings)
+        ->assertOk()->assertDontSee('class="dark"', false);
+    $this->get(route('dashboard'))->assertOk()->assertDontSee('class="dark"', false);
 });

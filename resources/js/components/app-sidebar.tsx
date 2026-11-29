@@ -1,16 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import {
-    BookOpen,
-    Compass,
-    FileText,
-    FolderGit2,
-    FolderKanban,
-    History,
-    LayoutGrid,
-    Settings2,
-    Wrench,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ExternalLink, FileText, LayoutGrid, Settings2 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -24,6 +13,10 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import {
+    portfolioHomeUrl,
+    portfolioSectionIcons,
+} from '@/lib/portfolio-navigation';
 import { dashboard } from '@/routes';
 import { index as portfolioEntries } from '@/routes/portfolio-admin/entries';
 import { edit as portfolioSettings } from '@/routes/portfolio-admin/profile';
@@ -38,26 +31,6 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
-
-const sectionIcons: Partial<Record<string, LucideIcon>> = {
-    projects: FolderKanban,
-    skills: Wrench,
-    journey: History,
-    principles: Compass,
-};
-
 export function AppSidebar() {
     const { portfolioAdmin } = usePage<{
         portfolioAdmin: PortfolioAdminNavigation | null;
@@ -65,7 +38,7 @@ export function AppSidebar() {
 
     return (
         <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
+            <SidebarHeader className="border-b border-sidebar-border/70 pb-4">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
@@ -77,7 +50,7 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
+            <SidebarContent className="gap-4 py-4">
                 <NavMain items={mainNavItems} />
                 {portfolioAdmin && (
                     <NavMain
@@ -98,15 +71,23 @@ export function AppSidebar() {
                             ...portfolioAdmin.sections.map(({ id, title }) => ({
                                 title,
                                 href: portfolioEntries.url(id),
-                                icon: sectionIcons[id],
+                                icon: portfolioSectionIcons[id],
                             })),
                         ]}
                     />
                 )}
             </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
+            <SidebarFooter className="border-t border-sidebar-border/70">
+                <NavFooter
+                    items={[
+                        {
+                            title: portfolioAdmin?.site ?? 'View website',
+                            href: portfolioHomeUrl(portfolioAdmin?.locale),
+                            icon: ExternalLink,
+                        },
+                    ]}
+                />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'logoUrl' => asset('softgroup-logo.png'),
             'auth' => [
                 'user' => $request->user(),
             ],
@@ -61,6 +62,7 @@ class HandleInertiaRequests extends Middleware
         return [
             'locale' => $locale,
             'title' => __('admin.title', locale: $locale),
+            'site' => __('admin.site', locale: $locale),
             'profile' => __('admin.profile', locale: $locale),
             'resume' => __('portfolio.resume', locale: $locale),
             'list' => __('admin.list', locale: $locale),

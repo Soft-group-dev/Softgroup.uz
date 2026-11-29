@@ -1,24 +1,29 @@
-<header class="fixed inset-x-0 top-0 z-50 border-b border-emerald/40 bg-obsidian/80 backdrop-blur-sm">
-    <div class="portfolio-container flex items-center justify-between gap-3 py-4">
-        <a href="#home" class="display text-xl font-bold" aria-label="{{ __('portfolio.nav.home') }}">{{ $site['short'] ?? 'YUSUF.' }}</a>
-        <nav aria-label="{{ __('portfolio.navigation') }}" class="portfolio-nav hidden gap-8 lg:flex">
-            @foreach (__('portfolio.nav') as $id => $label)
-                <a href="#{{ $id }}" class="text-sm text-muted transition hover:text-ivory">{{ $label }}</a>
+@php($navigation = array_intersect_key(__('portfolio.nav'), array_filter($homeSections)))
+@php($isProject = isset($pageSlug))
+@php($homeUrl = $isProject ? $locale->publicUrl() : '')
+@php($navigation = !$isProject && $entries->has('journey') ? $navigation : \Illuminate\Support\Arr::except($navigation, ['journey']))
+
+<header class="studio-nav" data-studio-nav>
+    <div class="portfolio-container studio-nav-shell studio-glass">
+        <a href="{{ $homeUrl }}#top" class="display text-xl font-bold" aria-label="{{ __('portfolio.nav.home') }}">
+            @include('portfolio.brand')
+        </a>
+        <nav aria-label="{{ __('portfolio.navigation') }}" class="studio-nav-links hidden lg:flex">
+            @foreach ($navigation as $id => $label)
+                <a href="{{ $homeUrl }}#{{ $id === 'home' ? 'top' : $id }}" @if ($isProject && $id === 'work') aria-current="location" @endif>{{ $label }}</a>
             @endforeach
         </nav>
         <div class="flex items-center gap-2 sm:gap-4">
-            {{-- @if ($site['status'] ?? null)
-                <span class="hidden items-center gap-2 font-mono text-xs text-muted lg:flex"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sage"></span>{{ $site['status'] }}</span>
-            @endif --}}
-            @include('portfolio.languages')
+            <div class="hidden min-[28rem]:block">@include('portfolio.languages')</div>
             @include('portfolio.theme-toggle')
             <details class="relative lg:hidden">
                 <summary class="cursor-pointer list-none rounded-full border border-emerald px-3 py-2.5 text-sm sm:px-4">{{ __('portfolio.menu') }}</summary>
-                <div class="absolute right-0 mt-3 flex w-56 flex-col rounded-xl border border-emerald bg-forest p-2">
-                    @foreach (__('portfolio.nav') as $id => $label)
-                        <a href="#{{ $id }}" class="rounded-lg px-4 py-3.5 hover:bg-emerald/50">{{ $label }}</a>
+                <nav aria-label="{{ __('portfolio.navigation') }}" class="studio-nav-menu studio-glass">
+                    @foreach ($navigation as $id => $label)
+                        <a href="{{ $homeUrl }}#{{ $id === 'home' ? 'top' : $id }}" @if ($isProject && $id === 'work') aria-current="location" @endif>{{ $label }}</a>
                     @endforeach
-                </div>
+                    <div class="border-t border-emerald px-4 py-3 min-[28rem]:hidden">@include('portfolio.languages')</div>
+                </nav>
             </details>
         </div>
     </div>

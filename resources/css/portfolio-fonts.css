@@ -1,4 +1,13 @@
 @font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/portfolio/dm-sans-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F;
+}
+
+@font-face {
     font-family: 'Space Grotesk';
     font-style: normal;
     font-weight: 300 700;

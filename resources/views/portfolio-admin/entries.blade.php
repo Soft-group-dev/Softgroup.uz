@@ -7,7 +7,7 @@
 @section('title', __('admin.sections.'.$section->value))
 
 @section('content')
-    <div class="page-top">
+    <div class="page-top softgroup-spotlight">
         <h1>{{ __('admin.sections.'.$section->value) }}</h1>
         <a href="{{ route('portfolio-admin.entries.create', ['section' => $section->value]) }}" class="button primary">{{ __('admin.add') }}</a>
     </div>
@@ -15,25 +15,25 @@
         <p class="panel muted">{{ __('admin.empty') }}</p>
     @else
         <div class="panel entry-list">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">{{ __('admin.order') }}</th>
-                        <th scope="col">{{ __('admin.item') }}</th>
-                        <th scope="col">{{ __('admin.visibility') }}</th>
-                        <th scope="col">{{ __('admin.actions') }}</th>
+            <table role="table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">{{ __('admin.order') }}</th>
+                        <th scope="col" role="columnheader">{{ __('admin.item') }}</th>
+                        <th scope="col" role="columnheader">{{ __('admin.visibility') }}</th>
+                        <th scope="col" role="columnheader">{{ __('admin.actions') }}</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                     @foreach ($entries as $entry)
                         @php
                             $parameters = ['section' => $section->value, 'entry' => $entry];
-                            $name = $entry->localized()['name'];
+                            $name = \App\Support\PortfolioRichText::plain($entry->localized()['name']);
                         @endphp
-                        <tr>
-                            <td>{{ $entry->position }}</td>
-                            <td>{{ $name }}</td>
-                            <td>
+                        <tr role="row">
+                            <td class="entry-order" role="cell">{{ $entry->position }}</td>
+                            <td class="entry-name" role="cell">{{ $name }}</td>
+                            <td class="entry-visibility" role="cell">
                                 <form class="visibility-form" method="POST" action="{{ route('portfolio-admin.entries.visibility.update', $parameters) }}">
                                     @csrf
                                     @method('PATCH')
@@ -44,11 +44,11 @@
                                     <noscript><button class="button secondary" type="submit">{{ __('admin.save') }}</button></noscript>
                                 </form>
                             </td>
-                            <td>
+                            <td class="entry-actions" role="cell">
                                 <div class="actions">
                                     @if ($entry->is_active && $section === \App\Enums\PortfolioSection::Projects)
                                         <a class="button secondary" href="{{ $locale->publicUrl($entry->slug) }}">{{ __('admin.view') }}</a>
-                                    @elseif ($entry->is_active && $section === \App\Enums\PortfolioSection::Skills)
+                                    @elseif ($entry->is_active && $showPublicSkillLink)
                                         <a class="button secondary" href="{{ $locale->publicUrl() }}#skill-{{ $entry->getKey() }}">{{ __('admin.view') }}</a>
                                     @endif
                                     <a class="button secondary" href="{{ route('portfolio-admin.entries.edit', $parameters) }}">{{ __('admin.edit') }}</a>

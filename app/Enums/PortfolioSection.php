@@ -14,13 +14,13 @@ enum PortfolioSection: string
     {
         return match ($this) {
             self::Projects => [
-                'name' => 'text', 'about' => 'textarea', 'category' => 'text', 'role' => 'text',
-                'problem' => 'textarea', 'solution' => 'textarea',
-                'architecture' => 'lines', 'challenges' => 'lines', 'outcomes' => 'lines',
+                'name' => 'text', 'about' => 'rich', 'category' => 'text', 'role' => 'rich-inline',
+                'problem' => 'rich', 'solution' => 'rich',
+                'architecture' => 'lines', 'challenges' => 'lines', 'outcomes' => 'lines', 'docs' => 'rich',
             ],
             self::Skills => ['name' => 'text', 'established' => 'lines', 'learning' => 'lines'],
-            self::Journey => ['name' => 'text', 'when' => 'text', 'text' => 'textarea'],
-            self::Principles => ['name' => 'text'],
+            self::Journey => ['name' => 'text', 'when' => 'text', 'text' => 'rich'],
+            self::Principles => ['name' => 'rich-inline'],
         };
     }
 

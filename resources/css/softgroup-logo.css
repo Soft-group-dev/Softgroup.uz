@@ -1,0 +1,22 @@
+.softgroup-wordmark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--softgroup-logo-width, 4.875rem);
+    aspect-ratio: 1.76;
+    overflow: hidden;
+    border: 1px solid rgb(211 191 255 / 0.34);
+    border-radius: 0.48rem;
+    background: #fafafa;
+    box-shadow: 0 0 1rem rgb(114 78 215 / 0.22);
+    vertical-align: middle;
+}
+
+.softgroup-wordmark img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 148%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+}

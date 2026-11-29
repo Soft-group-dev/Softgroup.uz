@@ -1,0 +1,35 @@
+:root:has([data-ckeditor]) {
+    --ck-color-base-background: var(--softgroup-popover);
+    --ck-color-base-foreground: var(--softgroup-surface);
+    --ck-color-base-border: var(--softgroup-border);
+    --ck-color-base-border-light: var(--softgroup-border);
+    --ck-color-base-text: var(--softgroup-foreground);
+    --ck-color-base-text-light: var(--softgroup-muted);
+    --ck-color-base-focus: var(--softgroup-focus);
+    --ck-color-base-active: var(--softgroup-accent);
+    --ck-color-base-active-focus: var(--softgroup-accent);
+    --ck-color-base-hover: var(--softgroup-muted-surface);
+    --ck-color-base-hover-strong: var(--softgroup-selection);
+    --ck-color-base-selected: var(--softgroup-selection);
+    --ck-color-base-selected-hover: var(--softgroup-selection);
+    --ck-color-link-default: var(--softgroup-accent);
+    --ck-content-font-color: var(--softgroup-foreground);
+    --ck-border-radius: 0.55rem;
+}
+
+.field .ck-editor {
+    min-width: 0;
+}
+
+.field .ck-editor__editable_inline {
+    min-height: 7rem;
+    overflow-wrap: anywhere;
+}
+
+.field [data-ckeditor='rich-inline'] + .ck-editor .ck-editor__editable_inline {
+    min-height: 3.25rem;
+}
+
+.field .ck-editor__editable_inline[aria-invalid='true'] {
+    border-color: var(--softgroup-danger);
+}

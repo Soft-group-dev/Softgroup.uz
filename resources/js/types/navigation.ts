@@ -16,6 +16,7 @@ export type NavItem = {
 export type PortfolioAdminNavigation = {
     locale: string;
     title: string;
+    site: string;
     profile: string;
     resume: string;
     list: string;

@@ -1,7 +1,18 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { FileText, List, Plus, Settings2 } from 'lucide-react';
+import {
+    ExternalLink,
+    FileText,
+    LayoutGrid,
+    List,
+    Plus,
+    Settings2,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardFooter, CardHeader } from '@/components/ui/card';
+import {
+    portfolioHomeUrl,
+    portfolioSectionIcons,
+} from '@/lib/portfolio-navigation';
 import { dashboard } from '@/routes';
 import {
     create as createPortfolioEntry,
@@ -19,47 +30,76 @@ export default function Dashboard() {
 
     return (
         <>
-            <Head title="Dashboard" />
-            <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
-                <h1
-                    className="text-2xl font-semibold tracking-tight"
-                    lang={portfolioAdmin?.locale}
-                >
-                    {portfolioAdmin?.title ?? 'Dashboard'}
-                </h1>
+            <Head title={portfolioAdmin?.title ?? 'Dashboard'} />
+            <div
+                className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8"
+                lang={portfolioAdmin?.locale}
+            >
+                <header className="softgroup-spotlight flex flex-wrap items-center justify-between gap-5 rounded-2xl px-5 py-7 sm:px-8 sm:py-9">
+                    <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                        {portfolioAdmin?.title ?? 'Dashboard'}
+                    </h1>
+                    {portfolioAdmin && (
+                        <Button asChild variant="outline">
+                            <a href={portfolioHomeUrl(portfolioAdmin.locale)}>
+                                {portfolioAdmin.site}
+                                <ExternalLink aria-hidden />
+                            </a>
+                        </Button>
+                    )}
+                </header>
 
                 {portfolioAdmin ? (
-                    <div
-                        className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3"
-                        lang={portfolioAdmin.locale}
-                    >
-                        {portfolioAdmin.sections.map(({ id, title }) => (
-                            <Card key={id} className="gap-5 py-5">
-                                <CardHeader className="px-5">
-                                    <h2 className="font-semibold">{title}</h2>
-                                </CardHeader>
-                                <CardFooter className="mt-auto flex-wrap gap-2 px-5">
-                                    <Button asChild size="sm" variant="outline">
-                                        <a
-                                            href={portfolioEntries.url(id)}
-                                            aria-label={`${title} – ${portfolioAdmin.list}`}
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {portfolioAdmin.sections.map(({ id, title }) => {
+                            const Icon =
+                                portfolioSectionIcons[id] ?? LayoutGrid;
+
+                            return (
+                                <Card
+                                    key={id}
+                                    className="softgroup-panel gap-5 rounded-2xl py-5"
+                                >
+                                    <CardHeader className="gap-4 px-5">
+                                        <span className="grid size-10 place-items-center rounded-lg border bg-accent text-accent-foreground">
+                                            <Icon
+                                                className="size-5"
+                                                aria-hidden
+                                            />
+                                        </span>
+                                        <h2 className="font-display text-lg font-semibold">
+                                            {title}
+                                        </h2>
+                                    </CardHeader>
+                                    <CardFooter className="mt-auto flex-wrap gap-2 px-5">
+                                        <Button
+                                            asChild
+                                            size="sm"
+                                            variant="outline"
                                         >
-                                            <List aria-hidden />
-                                            {portfolioAdmin.list}
-                                        </a>
-                                    </Button>
-                                    <Button asChild size="sm">
-                                        <a
-                                            href={createPortfolioEntry.url(id)}
-                                            aria-label={`${title} – ${portfolioAdmin.add}`}
-                                        >
-                                            <Plus aria-hidden />
-                                            {portfolioAdmin.add}
-                                        </a>
-                                    </Button>
-                                </CardFooter>
-                            </Card>
-                        ))}
+                                            <a
+                                                href={portfolioEntries.url(id)}
+                                                aria-label={`${title} – ${portfolioAdmin.list}`}
+                                            >
+                                                <List aria-hidden />
+                                                {portfolioAdmin.list}
+                                            </a>
+                                        </Button>
+                                        <Button asChild size="sm">
+                                            <a
+                                                href={createPortfolioEntry.url(
+                                                    id,
+                                                )}
+                                                aria-label={`${title} – ${portfolioAdmin.add}`}
+                                            >
+                                                <Plus aria-hidden />
+                                                {portfolioAdmin.add}
+                                            </a>
+                                        </Button>
+                                    </CardFooter>
+                                </Card>
+                            );
+                        })}
                         {[
                             {
                                 title: portfolioAdmin.profile,
@@ -72,9 +112,17 @@ export default function Dashboard() {
                                 Icon: FileText,
                             },
                         ].map(({ title, href, Icon }) => (
-                            <Card key={href} className="gap-5 py-5">
-                                <CardHeader className="px-5">
-                                    <h2 className="font-semibold">{title}</h2>
+                            <Card
+                                key={href}
+                                className="softgroup-panel gap-5 rounded-2xl py-5"
+                            >
+                                <CardHeader className="gap-4 px-5">
+                                    <span className="grid size-10 place-items-center rounded-lg border bg-accent text-accent-foreground">
+                                        <Icon className="size-5" aria-hidden />
+                                    </span>
+                                    <h2 className="font-display text-lg font-semibold">
+                                        {title}
+                                    </h2>
                                 </CardHeader>
                                 <CardFooter className="mt-auto px-5">
                                     <Button asChild size="sm" variant="outline">
@@ -82,7 +130,6 @@ export default function Dashboard() {
                                             href={href}
                                             aria-label={`${title} – ${portfolioAdmin.edit}`}
                                         >
-                                            <Icon aria-hidden />
                                             {portfolioAdmin.edit}
                                         </a>
                                     </Button>

@@ -2,13 +2,14 @@
 
 return [
     'admin_password' => env('PORTFOLIO_ADMIN_PASSWORD'),
+    'ckeditor_license_key' => env('CKEDITOR_LICENSE_KEY'),
+    'telegram_url' => 'https://t.me/azimov_Yusuf',
 
     'profile' => [
         'translations' => [
-            'hero_first' => 'text', 'hero_second' => 'text', 'hero_intro' => 'textarea',
-            'location' => 'text', 'status' => 'text',
-            'about_title' => 'text', 'about_first' => 'textarea', 'about_second' => 'textarea',
-            'award_event' => 'text', 'award_title' => 'text', 'award_text' => 'textarea',
+            'hero_first' => 'text', 'hero_second' => 'text', 'hero_intro' => 'rich',
+            'location' => 'text',
+            'about_title' => 'text', 'about_first' => 'rich', 'about_second' => 'rich',
             'contact_first' => 'text', 'contact_second' => 'text', 'seo_description' => 'textarea',
         ],
         'details' => [

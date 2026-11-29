@@ -17,7 +17,12 @@
 @section('title', $heading)
 
 @section('content')
-    <div class="page-top">
+    @if ($isProject && !$entry->exists)
+        @push('head')
+            @vite('resources/js/portfolio-admin-project.js')
+        @endpush
+    @endif
+    <div class="page-top softgroup-spotlight">
         <h1>{{ __('admin.sections.'.$section->value) }} · {{ $heading }}</h1>
         <a class="button secondary" href="{{ route('portfolio-admin.entries.index', $scope) }}">{{ __('admin.cancel') }}</a>
     </div>
@@ -68,6 +73,23 @@
                 @endif
             </div>
         </section>
+        @if ($isProject)
+            @include('portfolio-admin.project-applications', ['entry' => $entry])
+            <section class="panel" aria-labelledby="project-visibility-title">
+                <h2 id="project-visibility-title">{{ __('admin.section_visibility') }}</h2>
+                @error('section_visibility')<p class="error" role="alert">{{ $message }}</p>@enderror
+                <div class="form-grid">
+                    @foreach (\App\Models\PortfolioEntry::PROJECT_SECTIONS as $block)
+                        @php($label = __('portfolio.project.'.$block))
+                        <div class="visibility-field">
+                            <span>{{ $label }}</span>
+                            @include('portfolio-admin.visibility-switch', ['visibilityName' => 'section_visibility['.$block.']', 'active' => (bool) old('section_visibility.'.$block, $entry->projectSectionVisible($block)), 'label' => __('admin.visibility_for', ['name' => $label]), 'submitOnChange' => false])
+                            @error('section_visibility.'.$block)<small class="error">{{ $message }}</small>@enderror
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
         @include('portfolio-admin.translations', ['translatedFields' => $section->translatedFields(), 'translations' => $entry->translations])
         <div><button class="button primary" type="submit">{{ __('admin.save') }}</button></div>
     </form>

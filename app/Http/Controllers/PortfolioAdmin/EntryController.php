@@ -2,15 +2,21 @@
 
 namespace App\Http\Controllers\PortfolioAdmin;
 
+use App\Enums\PortfolioHomeSection;
+use App\Enums\PortfolioLocale;
 use App\Enums\PortfolioSection;
+use App\Enums\ProjectApplicationPlatform;
 use App\Http\Requests\PortfolioAdmin\SaveEntryRequest;
 use App\Models\PortfolioEntry;
+use App\Models\PortfolioProfile;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -20,6 +26,8 @@ class EntryController
     {
         return view('portfolio-admin.entries', [
             'section' => $section,
+            'showPublicSkillLink' => $section === PortfolioSection::Skills
+                && PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID)->sectionVisible(PortfolioHomeSection::Expertise),
             'entries' => PortfolioEntry::query()->where('section', $section)->ordered()->simplePaginate(25),
         ]);
     }
@@ -87,12 +95,17 @@ class EntryController
 
         $paths = DB::transaction(function () use ($entry): array {
             $entry = PortfolioEntry::query()->lockForUpdate()->findOrFail($entry->id);
+            $applications = array_filter(array_map(
+                fn (ProjectApplicationPlatform $platform) => $entry->application($platform)['path'],
+                ProjectApplicationPlatform::cases(),
+            ));
             $entry->delete();
 
-            return $entry->imagePaths();
+            return ['images' => $entry->imagePaths(), 'applications' => $applications];
         }, 3);
 
-        Storage::disk('public')->delete($paths);
+        Storage::disk('public')->delete($paths['images']);
+        Storage::disk('local')->delete($paths['applications']);
 
         return $this->indexRedirect($section, __('admin.deleted'));
     }
@@ -111,10 +124,19 @@ class EntryController
         $images = $request->validated('image_uploads', []);
         /** @var list<string> $requestedRemovals */
         $requestedRemovals = $request->validated('remove_images', []);
+        /** @var array<string, UploadedFile|null> $applicationFiles */
+        $applicationFiles = $request->validated('application_files', []);
+        /** @var array<string, string|null> $applicationUrls */
+        $applicationUrls = $request->validated('application_urls', []);
+        /** @var array<string, bool|int|string> $applicationRemovals */
+        $applicationRemovals = $request->validated('remove_application_files', []);
+        $sectionVisibility = array_map(static fn ($visible): bool => (bool) $visible, $request->validated('section_visibility', []));
 
         $disk = Storage::disk('public');
+        $applicationDisk = Storage::disk('local');
         $entryId = $entry->exists ? $entry->id : null;
         $uploads = [];
+        $applicationUploads = [];
         try {
             foreach ($images as $image) {
                 $path = $image->store('portfolio/projects', 'public');
@@ -126,20 +148,114 @@ class EntryController
                 $uploads[] = $path;
             }
 
-            $removed = DB::transaction(function () use ($entryId, $attributes, $uploads, $requestedRemovals): array {
+            foreach ($applicationFiles as $key => $file) {
+                if ($file === null) {
+                    continue;
+                }
+                $extension = strtolower($file->getClientOriginalExtension());
+                $path = $file->storeAs('portfolio/applications', Str::uuid().'.'.$extension, 'local');
+                if ($path === false) {
+                    $platform = ProjectApplicationPlatform::from($key);
+                    throw ValidationException::withMessages([
+                        'application_files.'.$key => __('validation.uploaded', ['attribute' => $platform->label()]),
+                    ]);
+                }
+                $applicationUploads[$key] = ['path' => $path, 'name' => Str::limit($file->getClientOriginalName(), 180)];
+            }
+
+            $removed = DB::transaction(function () use (
+                $entryId, $attributes, $uploads, $requestedRemovals, $sectionVisibility, $applicationUploads, $applicationUrls, $applicationRemovals
+            ): array {
                 $project = $entryId === null
                     ? new PortfolioEntry(['section' => PortfolioSection::Projects])
                     : PortfolioEntry::query()->lockForUpdate()->findOrFail($entryId);
 
-                return $this->saveGallery($project, $attributes, $uploads, $requestedRemovals);
+                $attributes['slug'] ??= $project->slug ?? $this->projectSlug($attributes['translations']);
+
+                $visibility = array_replace($project->projectSectionVisibility(), $sectionVisibility);
+                if ($visibility !== []) {
+                    $attributes['details']['section_visibility'] = $visibility;
+                }
+
+                [$applicationDetails, $removedApplications] = $this->updateApplications($project, $applicationUploads, $applicationUrls, $applicationRemovals);
+                $attributes['details'] += $applicationDetails;
+
+                return [
+                    'images' => $this->saveGallery($project, $attributes, $uploads, $requestedRemovals),
+                    'applications' => $removedApplications,
+                ];
             }, 3);
         } catch (Throwable $exception) {
             $disk->delete($uploads);
+            $applicationDisk->delete(array_column($applicationUploads, 'path'));
+
+            if ($exception instanceof UniqueConstraintViolationException) {
+                throw ValidationException::withMessages([
+                    'slug' => __('validation.unique', ['attribute' => __('admin.field.slug')]),
+                ]);
+            }
 
             throw $exception;
         }
 
-        $disk->delete($removed);
+        $disk->delete($removed['images']);
+        $applicationDisk->delete($removed['applications']);
+    }
+
+    /** @param array<string, array<string, mixed>> $translations */
+    private function projectSlug(array $translations): string
+    {
+        $base = 'project';
+        foreach (PortfolioLocale::cases() as $locale) {
+            $title = $translations[$locale->value]['name'] ?? '';
+            $candidate = is_string($title) ? rtrim(substr(Str::slug($title), 0, 100), '-') : '';
+            if ($candidate !== '') {
+                $base = $candidate;
+                break;
+            }
+        }
+
+        $slug = $base;
+        for ($suffix = 2; PortfolioEntry::query()->where('slug', $slug)->exists(); $suffix++) {
+            $ending = '-'.$suffix;
+            $slug = rtrim(substr($base, 0, 100 - strlen($ending)), '-').$ending;
+        }
+
+        return $slug;
+    }
+
+    /**
+     * @param  array<string, array{path: string, name: string}>  $uploads
+     * @param  array<string, string|null>  $urls
+     * @param  array<string, bool|int|string>  $removals
+     * @return array{array<string, string>, list<string>}
+     */
+    private function updateApplications(PortfolioEntry $project, array $uploads, array $urls, array $removals): array
+    {
+        $details = [];
+        $removed = [];
+
+        foreach (ProjectApplicationPlatform::cases() as $platform) {
+            $key = $platform->value;
+            $application = $project->application($platform);
+            if (isset($uploads[$key]) || ($removals[$key] ?? false)) {
+                if ($application['path'] !== null) {
+                    $removed[] = $application['path'];
+                }
+                $application['path'] = $uploads[$key]['path'] ?? null;
+                $application['name'] = $uploads[$key]['name'] ?? null;
+            }
+            if (array_key_exists($key, $urls)) {
+                $application['url'] = $urls[$key];
+            }
+            foreach ($application as $field => $value) {
+                if ($value !== null) {
+                    $details[$platform->detailKey($field)] = $value;
+                }
+            }
+        }
+
+        return [$details, $removed];
     }
 
     /**
