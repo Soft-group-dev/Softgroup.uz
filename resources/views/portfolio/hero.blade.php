@@ -1,6 +1,8 @@
 @php
     $projects = $entries->get('projects', collect());
-    $services = __('portfolio.services');
+    $services = $entries->get('services', collect());
+    $automation = $services->firstWhere('slug', 'softgroup-service-automation');
+    $ai = $services->firstWhere('slug', 'softgroup-service-ai');
     $projectTechnologies = $projects
         ->filter(fn ($project) => $project->projectSectionVisible('stack'))
         ->flatMap(fn ($project) => $project->details['stack'] ?? [])
@@ -50,8 +52,8 @@
                 <video muted loop playsinline preload="none" width="960" height="960" poster="{{ $poster }}"
                     data-src="{{ asset('media/softgroup-layers.mp4') }}"></video>
             </div>
-            @if ($homeSections['services'])
-                <a href="#service-2" class="layers-feature layers-benchmark studio-glass" data-hero-lift>
+            @if ($homeSections['services'] && $automation)
+                <a href="#service-{{ $automation->id }}" class="layers-feature layers-benchmark studio-glass" data-hero-lift>
                     <span class="layers-icon" aria-hidden="true">
                         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                             <path d="M9 10.5 14 6m4.5.5 6 5.5m-2 4-4 7m-4 .5-6-5.5m2-4 11.5.5m-6-6 .5 13.5"/>
@@ -61,10 +63,12 @@
                     </span>
                     <span>
                         <span class="layers-feature-kicker">{{ __('portfolio.hero_layers.automation.label') }}</span>
-                        {{ __('portfolio.hero_layers.automation.title') }}
+                        {{ $automation->localized()['name'] ?? '' }}
                     </span>
                 </a>
-                <a href="#service-3" class="layers-feature layers-bastion studio-glass" data-hero-lift>
+            @endif
+            @if ($homeSections['services'] && $ai)
+                <a href="#service-{{ $ai->id }}" class="layers-feature layers-bastion studio-glass" data-hero-lift>
                     <span class="layers-icon" aria-hidden="true">
                         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
                             <path d="m16 3 11 6v14l-11 6-11-6V9l11-6Zm0 13 11-7M16 16 5 9m11 7v13M10.5 6 21.5 12.5"/>
@@ -72,7 +76,7 @@
                     </span>
                     <span>
                         <span class="layers-feature-kicker">{{ __('portfolio.hero_layers.ai.label') }}</span>
-                        {{ __('portfolio.hero_layers.ai.title') }}
+                        {{ $ai->localized()['name'] ?? '' }}
                     </span>
                 </a>
             @endif

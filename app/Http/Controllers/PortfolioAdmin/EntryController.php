@@ -28,14 +28,14 @@ class EntryController
             'section' => $section,
             'showPublicSkillLink' => $section === PortfolioSection::Skills
                 && PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID)->sectionVisible(PortfolioHomeSection::Expertise),
-            'entries' => PortfolioEntry::query()->where('section', $section)->ordered()->simplePaginate(25),
+            'entries' => PortfolioEntry::query()->current()->where('section', $section)->ordered()->simplePaginate(25),
         ]);
     }
 
     public function create(PortfolioSection $section): View
     {
         return $this->form($section, new PortfolioEntry([
-            'position' => (int) PortfolioEntry::query()->where('section', $section)->max('position') + 10,
+            'position' => (int) PortfolioEntry::query()->current()->where('section', $section)->max('position') + 10,
         ]));
     }
 
@@ -48,14 +48,14 @@ class EntryController
 
     public function edit(PortfolioSection $section, PortfolioEntry $entry): View
     {
-        abort_unless($section === $entry->section, 404);
+        abort_unless($section === $entry->section && ! isset($entry->details['archived_from_portfolio']), 404);
 
         return $this->form($section, $entry);
     }
 
     public function update(SaveEntryRequest $request, PortfolioSection $section, PortfolioEntry $entry): RedirectResponse
     {
-        abort_unless($section === $entry->section, 404);
+        abort_unless($section === $entry->section && ! isset($entry->details['archived_from_portfolio']), 404);
 
         $this->save($request, $entry);
 
@@ -64,7 +64,7 @@ class EntryController
 
     public function updateVisibility(Request $request, PortfolioSection $section, PortfolioEntry $entry): RedirectResponse
     {
-        abort_unless($section === $entry->section, 404);
+        abort_unless($section === $entry->section && ! isset($entry->details['archived_from_portfolio']), 404);
 
         $entry->update($request->validate(['is_active' => ['required', 'boolean']], attributes: ['is_active' => __('admin.visibility')]));
 
@@ -91,7 +91,7 @@ class EntryController
 
     public function destroy(PortfolioSection $section, PortfolioEntry $entry): RedirectResponse
     {
-        abort_unless($section === $entry->section, 404);
+        abort_unless($section === $entry->section && ! isset($entry->details['archived_from_portfolio']), 404);
 
         $paths = DB::transaction(function () use ($entry): array {
             $entry = PortfolioEntry::query()->lockForUpdate()->findOrFail($entry->id);

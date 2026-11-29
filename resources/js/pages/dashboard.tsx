@@ -8,7 +8,12 @@ import {
     Settings2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardFooter, CardHeader } from '@/components/ui/card';
+import {
+    Card,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+} from '@/components/ui/card';
 import {
     portfolioHomeUrl,
     portfolioSectionIcons,
@@ -23,7 +28,13 @@ import { edit as portfolioResume } from '@/routes/portfolio-admin/resume';
 import { edit as editProfile } from '@/routes/profile';
 import type { PortfolioAdminNavigation } from '@/types';
 
-export default function Dashboard() {
+export default function Dashboard({
+    siteName,
+    activeEntries = {},
+}: {
+    siteName?: string | null;
+    activeEntries?: Record<string, number>;
+}) {
     const { portfolioAdmin } = usePage<{
         portfolioAdmin: PortfolioAdminNavigation | null;
     }>().props;
@@ -36,9 +47,16 @@ export default function Dashboard() {
                 lang={portfolioAdmin?.locale}
             >
                 <header className="softgroup-spotlight flex flex-wrap items-center justify-between gap-5 rounded-2xl px-5 py-7 sm:px-8 sm:py-9">
-                    <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-                        {portfolioAdmin?.title ?? 'Dashboard'}
-                    </h1>
+                    <div className="grid gap-1">
+                        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                            {portfolioAdmin?.title ?? 'Dashboard'}
+                        </h1>
+                        {siteName && siteName !== 'Softgroup' && (
+                            <p className="text-sm text-muted-foreground">
+                                {siteName}
+                            </p>
+                        )}
+                    </div>
                     {portfolioAdmin && (
                         <Button asChild variant="outline">
                             <a href={portfolioHomeUrl(portfolioAdmin.locale)}>
@@ -70,6 +88,12 @@ export default function Dashboard() {
                                         <h2 className="font-display text-lg font-semibold">
                                             {title}
                                         </h2>
+                                        <CardDescription>
+                                            {portfolioAdmin.activeEntries.replace(
+                                                ':count',
+                                                String(activeEntries[id] ?? 0),
+                                            )}
+                                        </CardDescription>
                                     </CardHeader>
                                     <CardFooter className="mt-auto flex-wrap gap-2 px-5">
                                         <Button

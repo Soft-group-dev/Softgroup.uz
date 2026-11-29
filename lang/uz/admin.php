@@ -29,6 +29,7 @@ return [
     'visibility_for' => ':name uchun saytda ko‘rinishi',
     'section_visibility' => 'Bo‘limlar ko‘rinishi',
     'active' => 'Faol',
+    'active_entries' => 'Faol yozuvlar soni — :count',
     'inactive' => 'Yashirin',
     'previous' => 'Oldingi',
     'next' => 'Keyingi',
@@ -55,6 +56,7 @@ return [
     'remove_image' => 'O‘chiriladigan rasm',
     'remove_image_number' => ':number-rasmni o‘chirish',
     'sections' => [
+        'services' => 'Xizmatlar',
         'projects' => 'Loyihalar',
         'skills' => 'Texnologiyalar',
         'journey' => 'Ish jarayoni',

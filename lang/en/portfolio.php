@@ -23,13 +23,8 @@ return [
     'technologies' => 'Technologies',
     'philosophy' => 'How we work',
     'hero_layers' => [
-        'automation' => ['label' => 'Integration', 'title' => 'Automate your workflows'],
-        'ai' => ['label' => 'AI solutions', 'title' => 'Search documents and answer questions'],
-    ],
-    'services' => [
-        ['title' => 'Websites and platforms', 'description' => 'Company websites, education platforms, user portals, and dashboards tailored to how you work.'],
-        ['title' => 'Automation and integration', 'description' => 'Automate recurring tasks such as applications, scoring, and reporting, and connect your systems through APIs.'],
-        ['title' => 'AI solutions', 'description' => 'Build tools for practical tasks such as searching documents and answering questions from your information.'],
+        'automation' => ['label' => 'Integration'],
+        'ai' => ['label' => 'AI solutions'],
     ],
     'copied' => 'Copied',
     'copy_failed' => 'Could not copy',

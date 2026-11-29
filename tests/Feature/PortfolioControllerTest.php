@@ -3,6 +3,7 @@
 use App\Enums\PortfolioSection;
 use App\Models\PortfolioEntry;
 use App\Models\PortfolioProfile;
+use App\Models\User;
 use Database\Seeders\PortfolioSeeder;
 use Database\Seeders\SoftgroupSeeder;
 
@@ -71,6 +72,28 @@ test('rebrands an existing site while retaining its projects and uploaded files'
     expect(PortfolioEntry::query()->where('section', PortfolioSection::Journey)->active()->count())->toBe(4);
     $this->get('/en')->assertOk()->assertSeeText('Discovery')->assertDontSeeText('Personal milestone');
     $this->get('/en/work/my-project')->assertOk()->assertSeeText('My project · Softgroup');
+});
+
+test('removes old milestones from a previously rebranded admin without removing company entries', function () {
+    $this->seed(PortfolioSeeder::class);
+    $profile = PortfolioProfile::findOrFail(PortfolioProfile::SINGLETON_ID);
+    $profile->update(['details' => array_replace($profile->details, ['github' => 'https://github.com/Tabascoussef'])]);
+    $milestone = PortfolioEntry::create([
+        'section' => PortfolioSection::Journey,
+        'is_active' => false,
+        'details' => [],
+        'translations' => ['uz' => ['name' => 'Kompyuter injiniringi'], 'en' => ['name' => 'Computer Engineering']],
+    ]);
+
+    $this->seed(SoftgroupSeeder::class);
+    $this->seed(SoftgroupSeeder::class);
+
+    $this->assertModelExists($milestone);
+    expect($profile->refresh()->details['github'])->toBe('https://github.com/Soft-group-dev');
+    expect(PortfolioEntry::query()->where('section', PortfolioSection::Journey)->active()->count())->toBe(4);
+    $this->actingAs(User::factory()->create(['is_admin' => true]))->get('/admin/journey')->assertOk()
+        ->assertSeeText('Vazifani aniqlash')->assertDontSeeText('Kompyuter injiniringi');
+    $this->get('/admin/journey/'.$milestone->id.'/edit')->assertNotFound();
 });
 
 test('keeps the project slug when changing languages', function () {

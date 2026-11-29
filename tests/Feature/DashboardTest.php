@@ -1,5 +1,8 @@
 <?php
 
+use App\Enums\PortfolioSection;
+use App\Models\PortfolioEntry;
+use App\Models\PortfolioProfile;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -21,19 +24,27 @@ test('authenticated users can visit the dashboard', function () {
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('dashboard')
         ->where('logoUrl', asset('softgroup-logo.png'))
-        ->where('portfolioAdmin', null));
+        ->where('portfolioAdmin', null)
+        ->missing('activeEntries'));
 });
 
 test('administrators see the portfolio management sections on the dashboard', function () {
     $admin = User::factory()->create(['is_admin' => true]);
+    PortfolioProfile::create(['id' => PortfolioProfile::SINGLETON_ID, 'details' => ['name' => 'Softgroup Studio']]);
+    PortfolioEntry::create(['section' => PortfolioSection::Projects]);
+    PortfolioEntry::create(['section' => PortfolioSection::Projects, 'is_active' => false]);
 
     $this->actingAs($admin)->get(route('dashboard'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('dashboard')
+            ->where('siteName', 'Softgroup Studio')
+            ->where('activeEntries.services', 3)
+            ->where('activeEntries.projects', 1)
             ->where('portfolioAdmin.profile', 'Sayt sozlamalari')
             ->where('portfolioAdmin.resume', 'Kompaniya profili')
             ->where('portfolioAdmin.sections', [
+                ['id' => 'services', 'title' => 'Xizmatlar'],
                 ['id' => 'projects', 'title' => 'Loyihalar'],
                 ['id' => 'skills', 'title' => 'Texnologiyalar'],
                 ['id' => 'journey', 'title' => 'Ish jarayoni'],

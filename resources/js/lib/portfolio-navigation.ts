@@ -1,10 +1,11 @@
-import { Compass, FolderKanban, History, Wrench } from 'lucide-react';
+import { Compass, FolderKanban, History, Layers, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { home } from '@/routes';
 import { home as englishHome } from '@/routes/en';
 import { home as russianHome } from '@/routes/ru';
 
 export const portfolioSectionIcons: Partial<Record<string, LucideIcon>> = {
+    services: Layers,
     projects: FolderKanban,
     skills: Wrench,
     journey: History,

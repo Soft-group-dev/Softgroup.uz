@@ -31,7 +31,33 @@ test('forbids a signed-in user without the administrator role from saving entrie
     $this->get('/admin/projects', ['X-Inertia' => 'true', 'X-Inertia-Version' => $dashboard['version']])->assertForbidden();
     $this->post('/admin/projects')->assertForbidden();
 
-    $this->assertDatabaseCount('portfolio_entries', 0);
+    $this->assertDatabaseMissing('portfolio_entries', ['section' => 'projects']);
+});
+
+test('edits the existing company services and updates their links on the public homepage', function () {
+    $this->actingAs(User::factory()->create(['is_admin' => true]));
+    $service = PortfolioEntry::query()->where('slug', 'softgroup-service-automation')->sole();
+    $url = '/admin/services/'.$service->id;
+    $anchor = 'service-'.$service->id;
+
+    $this->get('/admin/services')->assertOk()->assertSeeText('Avtomatlashtirish va integratsiya');
+    $this->put($url, [
+        'position' => 5,
+        'translations' => [
+            'uz' => ['name' => 'Jarayon integratsiyasi'],
+            'en' => ['name' => 'Workflow integration', 'text' => ['html' => '<p>Connect <strong>your systems</strong>.</p>']],
+            'ru' => ['name' => 'Интеграция процессов'],
+        ],
+    ])->assertRedirect('/admin/services')->assertSessionHasNoErrors();
+
+    $this->get('/en')->assertOk()
+        ->assertSee('href="#'.$anchor.'"', false)
+        ->assertSee('id="'.$anchor.'"', false)
+        ->assertSeeText('Workflow integration')
+        ->assertSee('<strong>your systems</strong>', false);
+
+    $this->patch($url.'/visibility', ['is_active' => false])->assertRedirect('/admin/services');
+    $this->get('/en')->assertOk()->assertDontSee($anchor)->assertDontSeeText('Workflow integration');
 });
 
 test('publishes an administrator’s project edits in all three languages', function () {
@@ -225,7 +251,7 @@ test('administrators control public visibility in every entry section', function
     $this->get($index.'/create')->assertOk()->assertSee('role="switch"', false);
     $this->post($index, $payload)->assertRedirect($index);
 
-    $entry = PortfolioEntry::where('section', $section)->sole();
+    $entry = PortfolioEntry::query()->where('section', $section)->where('translations->uz->name', $name)->sole();
     $editUrl = $index.'/'.$entry->getKey();
     $visibilityUrl = $editUrl.'/visibility';
     expect($entry->is_active)->toBeFalse();
@@ -254,7 +280,7 @@ test('requires the three project titles and rejects unsafe gallery URLs', functi
         'details' => ['images' => 'ftp://example.test/image.png'],
     ])->assertSessionHasErrors(['translations.en.name', 'translations.ru.name', 'details.images.0']);
 
-    $this->assertDatabaseCount('portfolio_entries', 0);
+    $this->assertDatabaseMissing('portfolio_entries', ['section' => 'projects']);
 });
 
 test('publishes project links and galleries and removes uploaded images on edit and delete', function () {
@@ -329,7 +355,7 @@ test('rejects a non-image upload without saving the project', function () {
     ])->assertSessionHasErrors('image_uploads.0');
 
     expect($disk->allFiles())->toBeEmpty();
-    $this->assertDatabaseCount('portfolio_entries', 0);
+    $this->assertDatabaseMissing('portfolio_entries', ['section' => 'projects']);
 });
 
 test('rejects a record belonging to a different portfolio section', function () {

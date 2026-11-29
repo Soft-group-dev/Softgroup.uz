@@ -4,6 +4,7 @@ namespace App\Enums;
 
 enum PortfolioSection: string
 {
+    case Services = 'services';
     case Projects = 'projects';
     case Skills = 'skills';
     case Journey = 'journey';
@@ -13,6 +14,7 @@ enum PortfolioSection: string
     public function translatedFields(): array
     {
         return match ($this) {
+            self::Services => ['name' => 'text', 'text' => 'rich'],
             self::Projects => [
                 'name' => 'text', 'about' => 'rich', 'category' => 'text', 'role' => 'rich-inline',
                 'problem' => 'rich', 'solution' => 'rich',

@@ -68,6 +68,7 @@ class HandleInertiaRequests extends Middleware
             'list' => __('admin.list', locale: $locale),
             'add' => __('admin.add', locale: $locale),
             'edit' => __('admin.edit', locale: $locale),
+            'activeEntries' => __('admin.active_entries', locale: $locale),
             'sections' => array_map(fn (PortfolioSection $section) => [
                 'id' => $section->value,
                 'title' => __('admin.sections.'.$section->value, locale: $locale),

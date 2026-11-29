@@ -29,6 +29,7 @@ return [
     'visibility_for' => 'Показывать :name на сайте',
     'section_visibility' => 'Видимость разделов',
     'active' => 'Активно',
+    'active_entries' => 'Активные записи · :count',
     'inactive' => 'Скрыто',
     'previous' => 'Назад',
     'next' => 'Далее',
@@ -55,6 +56,7 @@ return [
     'remove_image' => 'Изображение для удаления',
     'remove_image_number' => 'Удалить изображение :number',
     'sections' => [
+        'services' => 'Услуги',
         'projects' => 'Проекты',
         'skills' => 'Технологии',
         'journey' => 'Этапы работы',

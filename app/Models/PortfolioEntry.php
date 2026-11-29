@@ -51,7 +51,14 @@ class PortfolioEntry extends Model
     #[Scope]
     protected function active(Builder $query): void
     {
-        $query->where('is_active', true);
+        $query->current()->where('is_active', true);
+    }
+
+    /** @param Builder<self> $query */
+    #[Scope]
+    protected function current(Builder $query): void
+    {
+        $query->whereNull('details->archived_from_portfolio');
     }
 
     /** @return array<string, string|list<string>|array{html: string}|array<string, bool>|null> */

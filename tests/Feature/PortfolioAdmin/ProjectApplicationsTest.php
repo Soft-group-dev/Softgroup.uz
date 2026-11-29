@@ -111,5 +111,5 @@ test('rejects unsafe application input and limits project uploads to administrat
     ])->assertSessionHasErrors(['application_files.desktop', 'application_files.mobile', 'application_urls', 'application_urls.mobile']);
 
     expect($private->allFiles())->toBeEmpty();
-    $this->assertDatabaseCount('portfolio_entries', 0);
+    $this->assertDatabaseMissing('portfolio_entries', ['section' => 'projects']);
 });

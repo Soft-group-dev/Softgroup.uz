@@ -1,0 +1,56 @@
+[
+    {
+        "slug": "softgroup-service-web-platforms",
+        "position": 10,
+        "translations": {
+            "uz": {
+                "name": "Veb-saytlar va platformalar",
+                "text": "Kompaniya saytlari, ta’lim platformalari, shaxsiy kabinetlar va boshqaruv panellarini ishlab chiqamiz."
+            },
+            "en": {
+                "name": "Websites and platforms",
+                "text": "Company websites, education platforms, user portals, and dashboards tailored to how you work."
+            },
+            "ru": {
+                "name": "Сайты и веб-платформы",
+                "text": "Разрабатываем сайты компаний, образовательные платформы, личные кабинеты и панели управления."
+            }
+        }
+    },
+    {
+        "slug": "softgroup-service-automation",
+        "position": 20,
+        "translations": {
+            "uz": {
+                "name": "Avtomatlashtirish va integratsiya",
+                "text": "Ariza, baholash va hisobot kabi takroriy jarayonlarni avtomatlashtiramiz. Tizimlarni API orqali bog‘laymiz."
+            },
+            "en": {
+                "name": "Automation and integration",
+                "text": "Automate recurring tasks such as applications, scoring, and reporting, and connect your systems through APIs."
+            },
+            "ru": {
+                "name": "Автоматизация и интеграции",
+                "text": "Автоматизируем обработку заявок, оценивание и отчётность. Связываем системы через API."
+            }
+        }
+    },
+    {
+        "slug": "softgroup-service-ai",
+        "position": 30,
+        "translations": {
+            "uz": {
+                "name": "Sun’iy intellekt yechimlari",
+                "text": "Hujjatlar bo‘yicha qidiruv va savol-javob tizimlari kabi amaliy vazifalar uchun yechimlar yaratamiz."
+            },
+            "en": {
+                "name": "AI solutions",
+                "text": "Build tools for practical tasks such as searching documents and answering questions from your information."
+            },
+            "ru": {
+                "name": "Решения с ИИ",
+                "text": "Создаём инструменты для практических задач, например для поиска по документам и ответов на вопросы по вашим данным."
+            }
+        }
+    }
+]

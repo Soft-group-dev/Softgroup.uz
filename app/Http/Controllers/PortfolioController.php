@@ -17,12 +17,15 @@ class PortfolioController extends Controller
     public function home(): View
     {
         $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
+        $entries = PortfolioEntry::query()->active()->ordered()->get()->groupBy(fn (PortfolioEntry $entry) => $entry->section->value);
+        $homeSections = $profile->sectionVisibility();
+        $homeSections['services'] = $homeSections['services'] && $entries->has(PortfolioSection::Services->value);
 
         return view('portfolio.home', [
             'locale' => PortfolioLocale::from(app()->getLocale()),
             'site' => $this->site($profile),
-            'homeSections' => $profile->sectionVisibility(),
-            'entries' => PortfolioEntry::query()->active()->ordered()->get()->groupBy(fn (PortfolioEntry $entry) => $entry->section->value),
+            'homeSections' => $homeSections,
+            'entries' => $entries,
         ]);
     }
 
@@ -35,10 +38,14 @@ class PortfolioController extends Controller
 
         $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
 
+        $homeSections = $profile->sectionVisibility();
+        $homeSections['services'] = $homeSections['services']
+            && PortfolioEntry::query()->active()->where('section', PortfolioSection::Services)->exists();
+
         return view('portfolio.project', [
             'locale' => PortfolioLocale::from(app()->getLocale()),
             'site' => $this->site($profile),
-            'homeSections' => $profile->sectionVisibility(),
+            'homeSections' => $homeSections,
             'entry' => $projects[$index],
             'next' => $projects[($index + 1) % $projects->count()],
         ]);

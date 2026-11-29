@@ -23,13 +23,8 @@ return [
     'technologies' => 'Texnologiyalar',
     'philosophy' => 'Ish tamoyillarimiz',
     'hero_layers' => [
-        'automation' => ['label' => 'Integratsiya', 'title' => 'Ish jarayonlarini avtomatlashtirish'],
-        'ai' => ['label' => 'Sun’iy intellekt', 'title' => 'Hujjatlar bo‘yicha qidiruv va savol-javob'],
-    ],
-    'services' => [
-        ['title' => 'Veb-saytlar va platformalar', 'description' => 'Kompaniya saytlari, ta’lim platformalari, shaxsiy kabinetlar va boshqaruv panellarini ishlab chiqamiz.'],
-        ['title' => 'Avtomatlashtirish va integratsiya', 'description' => 'Ariza, baholash va hisobot kabi takroriy jarayonlarni avtomatlashtiramiz. Tizimlarni API orqali bog‘laymiz.'],
-        ['title' => 'Sun’iy intellekt yechimlari', 'description' => 'Hujjatlar bo‘yicha qidiruv va savol-javob tizimlari kabi amaliy vazifalar uchun yechimlar yaratamiz.'],
+        'automation' => ['label' => 'Integratsiya'],
+        'ai' => ['label' => 'Sun’iy intellekt'],
     ],
     'copied' => 'Nusxalandi',
     'copy_failed' => 'Nusxalab bo‘lmadi',

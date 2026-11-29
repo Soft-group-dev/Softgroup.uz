@@ -21,15 +21,18 @@
                 <div class="portfolio-container">
                     <h2 class="display h-lg mb-8 font-bold md:mb-12" data-reveal>{{ __('portfolio.nav.services') }}</h2>
                     <ul class="grid gap-4 md:grid-cols-3 md:gap-5">
-                        @foreach (__('portfolio.services') as $service)
-                            <li id="service-{{ $loop->iteration }}" class="scroll-mt-4" data-reveal>
+                        @foreach ($entries->get('services', []) as $entry)
+                            @php($service = $entry->localized())
+                            <li id="service-{{ $entry->id }}" class="scroll-mt-4" data-reveal>
                                 <article class="studio-service studio-glass" data-depth-card>
-                                    <div class="studio-service-art studio-service-art-{{ $loop->iteration }}" aria-hidden="true">
+                                    <div class="studio-service-art studio-service-art-{{ $loop->index % 3 + 1 }}" aria-hidden="true">
                                         <div><span></span><span></span><span></span></div>
                                     </div>
                                     <div class="px-5 pt-1 pb-6 md:px-7 md:pb-7">
-                                        <h3 class="display text-2xl leading-tight font-semibold">{{ $service['title'] }}</h3>
-                                        <p class="mt-3 text-sm/6 text-muted lg:text-base/7">{{ $service['description'] }}</p>
+                                        <h3 class="display text-2xl leading-tight font-semibold">{{ $service['name'] ?? '' }}</h3>
+                                        @if ($service['text'] ?? null)
+                                            <div class="studio-rich-text mt-3 text-sm/6 text-muted lg:text-base/7">{{ PortfolioRichText::render($service['text']) }}</div>
+                                        @endif
                                     </div>
                                 </article>
                             </li>
