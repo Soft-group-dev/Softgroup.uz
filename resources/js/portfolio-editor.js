@@ -88,6 +88,7 @@ async function enhance(field) {
         }
     }
 
+    const initialData = asHtml(field);
     const editor = await ClassicEditor.create({
         attachTo: field,
         licenseKey,
@@ -95,7 +96,7 @@ async function enhance(field) {
         toolbar: { items },
         language: { ui: language, content: field.lang || language },
         translations,
-        root: { initialData: asHtml(field), label: label?.textContent.trim() },
+        root: { initialData, label: label?.textContent.trim() },
         link: { defaultProtocol: 'https://' },
         list: { multiBlock: type !== 'lines' },
         heading: {
@@ -120,6 +121,11 @@ async function enhance(field) {
             ],
         },
     });
+
+    field.portfolioEditor = editor;
+    const refresh = () => editor.setData(asHtml(field));
+    field.addEventListener('project-import', refresh);
+    if (asHtml(field) !== initialData) refresh();
 
     label?.addEventListener('click', (event) => {
         event.preventDefault();

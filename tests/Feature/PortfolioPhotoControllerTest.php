@@ -5,10 +5,10 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-test('shows the bundled photo on the localized portfolio homepage', function () {
+test('keeps the bundled photo available without showing it on the company homepage', function () {
     $imageUrl = route('portfolio.photo.show');
 
-    $this->get('/en')->assertOk()->assertSee('src="'.$imageUrl.'"', false);
+    $this->get('/en')->assertOk()->assertDontSee('src="'.$imageUrl.'"', false);
     $image = $this->get($imageUrl)->assertOk()->assertHeader('Content-Type', 'image/webp');
 
     expect($image->headers->hasCacheControlDirective('no-store'))->toBeTrue();

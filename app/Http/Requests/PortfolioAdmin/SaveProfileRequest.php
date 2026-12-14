@@ -38,7 +38,7 @@ class SaveProfileRequest extends FormRequest
                     continue;
                 }
                 $rules[$key] = [
-                    'required', 'string', $type === 'textarea' ? 'max:3000' : 'max:150',
+                    $field === 'hero_cta' ? 'nullable' : 'required', 'string', $type === 'textarea' ? 'max:3000' : 'max:150',
                 ];
             }
         }

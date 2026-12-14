@@ -39,7 +39,9 @@ test('administrators see the portfolio management sections on the dashboard', fu
         ->assertInertia(fn (Assert $page) => $page
             ->component('dashboard')
             ->where('siteName', 'Softgroup Studio')
-            ->where('activeEntries.services', 3)
+            ->where('activeEntries.services', 4)
+            ->where('publishedContent', 5)
+            ->where('visibleSections', 8)
             ->where('activeEntries.projects', 1)
             ->where('portfolioAdmin.profile', 'Sayt sozlamalari')
             ->where('portfolioAdmin.resume', 'Kompaniya profili')

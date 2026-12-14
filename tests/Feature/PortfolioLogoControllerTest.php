@@ -47,8 +47,7 @@ test('manages the logo shown in the portfolio header and footer', function () {
     $disk->assertMissing($replacement);
     expect($profile->refresh()->details)->toBe(['short' => 'PORTFOLIO.', 'about_photo_visible' => false]);
     $this->get($logoUrl)->assertNotFound();
-    $this->get('/en')->assertOk()->assertDontSee($logoUrl)->assertSeeText('PORTFOLIO.')
-        ->assertSeeInOrder(['<header', $defaultLogo, '<footer', $defaultLogo], false);
+    $this->get('/en')->assertOk()->assertDontSee($logoUrl)->assertSeeInOrder(['<header', 'class="studio-wordmark"', '<footer', 'class="studio-wordmark"'], false);
     $this->get($settings)->assertOk()->assertDontSee('src="'.$logoUrl.'"', false)
         ->assertSee('class="site-logo-preview" '.$defaultLogo, false);
 });

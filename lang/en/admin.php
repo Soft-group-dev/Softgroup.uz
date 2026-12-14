@@ -1,11 +1,21 @@
 <?php
 
 return [
+    'import_review' => 'Review and edit translations',
+    'import_title' => 'Import translations from TXT',
+    'import_help' => 'Select one TXT file for UZ, EN and RU (JSON, up to 1 MB).',
+    'import_template' => 'Download TXT template',
+    'import_invalid' => 'Check the file. Use a UTF-8 TXT file matching the template, up to 1 MB.',
+    'import_confirm' => 'Replace all entered translations with the file contents?',
+    'import_success' => 'All three languages imported. Review the text and save.',
     'title' => 'Softgroup admin',
     'dashboard' => 'Dashboard',
     'site' => 'View website',
     'logout' => 'Sign out',
     'language' => 'Interface language',
+    'company_details' => 'Company and contact',
+    'visible_sections' => 'Visible sections',
+    'published_content' => 'Active content',
     'profile' => 'Site settings',
     'list' => 'List',
     'add' => 'Add',
@@ -63,6 +73,8 @@ return [
         'principles' => 'Principles',
     ],
     'field' => [
+        'telegram_url' => 'Telegram link',
+        'hero_cta' => 'Homepage primary button label',
         'name' => 'Name',
         'short' => 'Short name',
         'email' => 'Public email',

@@ -139,7 +139,7 @@
                 </div>
             @endif
             <div class="studio-project-end studio-glass flex flex-wrap items-center gap-x-8 gap-y-5">
-                <a href="{{ config('portfolio.telegram_url') }}" class="studio-action studio-action-primary">{{ __('portfolio.connect') }}</a>
+                <a href="{{ $site['telegram_url'] }}" class="studio-action studio-action-primary">{{ __('portfolio.connect') }}</a>
                 @if ($entry->isNot($next))
                     <a href="{{ $locale->publicUrl($next->slug) }}" class="display text-xl leading-tight font-semibold hover:text-sage md:text-2xl">{{ __('portfolio.next', ['name' => $next->localized()['name']]) }}</a>
                 @endif

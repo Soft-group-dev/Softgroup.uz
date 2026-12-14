@@ -31,29 +31,172 @@ if (themeToggle) {
     themeToggle.hidden = false;
 }
 
+function animateInfinity(canvas, motion) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const cycle = Math.PI * 2;
+    const colors = ['182, 144, 255', '125, 207, 255'];
+    let width = 0;
+    let height = 0;
+    let radiusX = 0;
+    let radiusY = 0;
+    let orbit;
+    let frame = 0;
+    let visible = true;
+
+    function point(angle) {
+        return [
+            width / 2 + radiusX * Math.sin(angle),
+            height / 2 + radiusY * Math.sin(2 * angle),
+        ];
+    }
+
+    function draw(phase) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = 'rgba(197, 169, 255, 0.4)';
+        ctx.stroke(orbit);
+
+        colors.forEach((color, stream) => {
+            for (let step = 26; step >= 0; step--) {
+                const strength = 1 - step / 27;
+                const [x, y] = point(phase + stream * Math.PI - step * 0.022);
+                ctx.fillStyle = `rgba(${color}, ${strength * 0.85})`;
+                ctx.beginPath();
+                ctx.arc(x, y, 1 + 2.4 * strength, 0, cycle);
+                ctx.fill();
+            }
+
+            const [x, y] = point(phase + stream * Math.PI);
+            const glow = ctx.createRadialGradient(x, y, 0, x, y, 30);
+            glow.addColorStop(0, `rgba(${color}, 0.55)`);
+            glow.addColorStop(1, `rgba(${color}, 0)`);
+            ctx.fillStyle = glow;
+            ctx.fillRect(x - 30, y - 30, 60, 60);
+        });
+    }
+
+    function tick(time) {
+        draw((time / 1700) % cycle);
+        frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+        cancelAnimationFrame(frame);
+        if (!orbit) return;
+        draw(cycle / 7);
+        if (visible && !document.hidden && !motion.matches) {
+            frame = requestAnimationFrame(tick);
+        }
+    }
+
+    function resize() {
+        const bounds = canvas.getBoundingClientRect();
+        width = bounds.width;
+        height = bounds.height;
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        radiusX = Math.min(width * 0.45, 680);
+        radiusY = Math.min(height * 0.29, width * 0.26, 240);
+        orbit = new Path2D();
+        orbit.moveTo(...point(0));
+        for (let step = 1; step <= 160; step++) {
+            orbit.lineTo(...point((cycle * step) / 160));
+        }
+        orbit.closePath();
+        sync();
+    }
+
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', sync);
+}
+
+const infinity = document.querySelector('[data-infinity]');
+if (infinity) animateInfinity(infinity, reducedMotion);
+
 const hero = document.querySelector('.layers-hero');
 if (hero) {
     const artwork = hero.querySelector('[data-hero-artwork]');
-    const video = artwork.querySelector('video');
+    const videos = [...artwork.querySelectorAll('video')];
+    const fade = 900;
+    let current = videos[0];
     let visible = true;
+    let swapping = false;
+
+    function canPlay() {
+        return !reducedMotion.matches && !document.hidden && visible;
+    }
 
     function syncArtwork() {
-        if (reducedMotion.matches || document.hidden || !visible) {
-            video.pause();
-            if (reducedMotion.matches) artwork.removeAttribute('data-playing');
+        if (!canPlay()) {
+            videos.forEach((video) => video.pause());
             return;
         }
 
-        if (!video.getAttribute('src')) video.src = video.dataset.src;
-        video.play().catch(() => artwork.removeAttribute('data-playing'));
+        if (!current.src) {
+            videos.forEach((video) => {
+                video.src = video.dataset.src;
+            });
+        }
+        current.play().catch(() => {});
     }
 
-    video.addEventListener('playing', () => {
-        if (!reducedMotion.matches) artwork.setAttribute('data-playing', '');
+    async function crossfade() {
+        if (
+            swapping ||
+            !canPlay() ||
+            !Number.isFinite(current.duration) ||
+            current.duration - current.currentTime > fade / 1000
+        )
+            return;
+
+        swapping = true;
+        const outgoing = current;
+        const incoming = videos.find((video) => video !== current);
+        try {
+            incoming.currentTime = 0;
+            await incoming.play();
+        } catch {
+            swapping = false;
+            return;
+        }
+
+        if (!canPlay()) {
+            incoming.pause();
+            swapping = false;
+            return;
+        }
+
+        outgoing.loop = false;
+        incoming.classList.add('is-active', 'is-incoming');
+        current = incoming;
+
+        window.setTimeout(() => {
+            outgoing.pause();
+            outgoing.loop = true;
+            outgoing.classList.remove('is-active');
+            incoming.classList.remove('is-incoming');
+            swapping = false;
+        }, fade);
+    }
+
+    videos.forEach((video) => {
+        video.addEventListener('playing', () =>
+            video.setAttribute('data-playing', ''),
+        );
+        video.addEventListener('error', () =>
+            video.removeAttribute('data-playing'),
+        );
+        video.addEventListener('timeupdate', crossfade);
     });
-    video.addEventListener('error', () =>
-        artwork.removeAttribute('data-playing'),
-    );
     document.addEventListener('visibilitychange', syncArtwork);
     reducedMotion.addEventListener('change', syncArtwork);
     if ('IntersectionObserver' in window) {
@@ -148,6 +291,9 @@ if (navigation) {
         link.addEventListener('click', () => {
             menu.open = false;
         });
+    });
+    document.addEventListener('click', (event) => {
+        if (menu?.open && !menu.contains(event.target)) menu.open = false;
     });
     menu?.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && menu.open) {

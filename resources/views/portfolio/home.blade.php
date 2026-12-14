@@ -9,7 +9,7 @@
 
 @section('content')
     @include('portfolio.nav')
-    <main>
+    <main class="softgroup-home">
         @if ($homeSections['home'])
             @include('portfolio.hero')
         @else
@@ -18,22 +18,20 @@
 
         @if ($homeSections['services'])
             <section id="services" class="studio-section">
-                <div class="portfolio-container">
-                    <h2 class="display h-lg mb-8 font-bold md:mb-12" data-reveal>{{ __('portfolio.nav.services') }}</h2>
-                    <ul class="grid gap-4 md:grid-cols-3 md:gap-5">
+                <div class="portfolio-container home-services">
+                    <div class="home-section-heading" data-reveal>
+                        <h2 class="display h-lg">{{ __('portfolio.nav.services') }}</h2>
+                        <p>{{ __('portfolio.services_intro') }}</p>
+                    </div>
+                    <ul class="home-service-list">
                         @foreach ($entries->get('services', []) as $entry)
                             @php($service = $entry->localized())
                             <li id="service-{{ $entry->id }}" class="scroll-mt-4" data-reveal>
-                                <article class="studio-service studio-glass" data-depth-card>
-                                    <div class="studio-service-art studio-service-art-{{ $loop->index % 3 + 1 }}" aria-hidden="true">
-                                        <div><span></span><span></span><span></span></div>
-                                    </div>
-                                    <div class="px-5 pt-1 pb-6 md:px-7 md:pb-7">
-                                        <h3 class="display text-2xl leading-tight font-semibold">{{ $service['name'] ?? '' }}</h3>
-                                        @if ($service['text'] ?? null)
-                                            <div class="studio-rich-text mt-3 text-sm/6 text-muted lg:text-base/7">{{ PortfolioRichText::render($service['text']) }}</div>
-                                        @endif
-                                    </div>
+                                <article class="studio-service">
+                                    <h3 class="display text-2xl font-semibold">{{ $service['name'] ?? '' }}</h3>
+                                    @if ($service['text'] ?? null)
+                                        <div class="studio-rich-text mt-3 text-sm/6 text-muted lg:text-base/7">{{ PortfolioRichText::render($service['text']) }}</div>
+                                    @endif
                                 </article>
                             </li>
                         @endforeach
@@ -45,7 +43,7 @@
         @if ($homeSections['work'])
             <section id="work" class="studio-section studio-work">
                 <div class="portfolio-container">
-                    <h2 class="display h-lg mb-8 font-bold md:mb-12" data-reveal>{{ __('portfolio.selected_work') }}</h2>
+                    <h2 class="display h-lg home-section-title" data-reveal>{{ __('portfolio.selected_work') }}</h2>
                     <ul class="studio-projects">
                         @foreach ($entries->get('projects', []) as $entry)
                             <li class="min-w-0" data-reveal>
@@ -62,12 +60,11 @@
                 <div class="portfolio-container">
                     @if ($homeSections['about'])
                         <section id="about" class="studio-about studio-glass scroll-mt-4" aria-labelledby="about-title" data-reveal>
-                            <h2 id="about-title" class="display h-lg font-bold">{{ $site['about_title'] ?? __('portfolio.nav.about') }}</h2>
+                            <h2 id="about-title" class="display h-lg font-bold">{{ $site['about_title'] ?? __('portfolio.about_company') }}</h2>
                             <div class="space-y-5 text-base/7 text-muted md:text-lg/8">
                                 @foreach (['about_first', 'about_second'] as $field)
-                                    @if (!empty($site[$field]))
-                                        <div class="studio-rich-text">{{ PortfolioRichText::render($site[$field]) }}</div>
-                                    @endif
+                                    @php($description = filled($site[$field] ?? null) ? $site[$field] : __('portfolio.'.$field))
+                                    <div class="studio-rich-text">{{ PortfolioRichText::render($description) }}</div>
                                 @endforeach
                                 @if ($site['location'] ?? null)
                                     <p class="studio-kicker">{{ __('portfolio.based_in', ['location' => $site['location']]) }}</p>
@@ -136,10 +133,14 @@
         @if ($homeSections['contact'])
             <section id="contact" class="studio-section">
                 <div class="portfolio-container">
-                    <div class="studio-contact studio-glass" data-reveal>
-                        <h2 class="display h-lg relative">{{ $site['contact_first'] ?? __('portfolio.nav.contact') }}<br>{{ $site['contact_second'] ?? '' }}</h2>
-                        <div class="relative mt-7 flex flex-wrap items-center gap-3">
-                            <a href="{{ config('portfolio.telegram_url') }}" class="studio-action studio-action-primary">{{ __('portfolio.connect') }}</a>
+                    <div class="studio-contact" data-reveal>
+                        <div class="home-contact-art" aria-hidden="true">
+                            <img src="{{ config('portfolio.hero_poster') }}" alt="" loading="lazy" decoding="async">
+                            <canvas data-infinity></canvas>
+                        </div>
+                        <h2 class="display h-lg relative">{{ $site['contact_first'] ?? __('portfolio.contact_first') }}<br>{{ $site['contact_second'] ?? __('portfolio.contact_second') }}</h2>
+                        <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
+                            <a href="{{ $site['telegram_url'] }}" class="studio-action studio-action-primary">{{ __('portfolio.connect') }} <span aria-hidden="true">↗</span></a>
                             @if ($site['email'] ?? null)
                                 <a href="mailto:{{ $site['email'] }}" class="studio-action studio-action-secondary max-w-full break-all">{{ $site['email'] }}</a>
                                 <button type="button" hidden data-copy-email="{{ $site['email'] }}" data-copied="{{ __('portfolio.copied') }}" data-failed="{{ __('portfolio.copy_failed') }}"

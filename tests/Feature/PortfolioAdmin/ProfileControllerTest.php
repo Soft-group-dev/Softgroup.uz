@@ -11,8 +11,9 @@ test('publishes shared settings and the selected translation', function () {
     $profile = PortfolioProfile::findOrFail(PortfolioProfile::SINGLETON_ID);
     $resumePath = 'portfolio/resumes/current.pdf';
     $profile->update(['details' => array_replace($profile->details, ['resume_path' => $resumePath])]);
-    $details = array_replace($profile->details, ['email' => 'contact@example.test']);
+    $details = array_replace($profile->details, ['email' => 'contact@example.test', 'telegram_url' => 'https://t.me/example_company']);
     $translations = $profile->translations;
+    $translations['ru']['hero_cta'] = 'Обсудим детали проекта';
     $translations['ru']['location'] = 'Андижан';
     $translations['ru']['about_first'] = ['html' => '<p><em>Описание компании</em></p>'];
 
@@ -24,7 +25,9 @@ test('publishes shared settings and the selected translation', function () {
     expect($profile->fresh()->details['email'])->toBe('contact@example.test');
     expect($profile->fresh()->resumePath())->toBe($resumePath);
     $this->get('/ru')->assertOk()->assertSeeText('Андижан')->assertSee('mailto:contact@example.test')
-        ->assertSee('<em>Описание компании</em>', false);
+        ->assertSee('<em>Описание компании</em>', false)
+        ->assertSeeText('Обсудим детали проекта')
+        ->assertSee('https://t.me/example_company');
     $this->get('/en')->assertOk()->assertSeeText('Based in Uzbekistan.');
 });
 

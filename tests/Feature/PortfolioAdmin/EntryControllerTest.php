@@ -300,6 +300,9 @@ test('publishes project links and galleries and removes uploaded images on edit 
     ];
 
     $this->actingAs($admin)->get('/admin/projects/create')->assertOk()
+        ->assertSeeInOrder(['id="project-import"', 'id="project-applications-title"', '<details', 'id="project-visibility-title"'], false)
+        ->assertSee('download="project.txt"', false)
+        ->assertSee('id="translation-review"  hidden', false)
         ->assertSee('type="file" name="image_uploads[]" multiple', false)
         ->assertDontSee('name="details[images]"', false);
 

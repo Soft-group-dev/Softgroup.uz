@@ -1,275 +1,178 @@
 .layers-hero {
+    --hero-background: #100a20;
     position: relative;
-    isolation: isolate;
-    display: flex;
-    min-height: calc(100svh - 6rem);
-    flex-direction: column;
-    justify-content: center;
-    gap: clamp(1.55rem, 3.9vh, 3.5rem);
-    overflow: hidden;
-    padding-block: clamp(1.65rem, 4vh, 3.5rem) clamp(2.65rem, 5.2vh, 4rem);
-    background: var(--color-obsidian);
-}
-
-.layers-hero::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--site-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--site-grid) 1px, transparent 1px);
-    background-position: center;
-    background-size: 3.35rem 3.35rem;
-    mask-image: radial-gradient(ellipse, #000 22%, transparent 83%);
-    content: '';
-}
-
-.layers-inner {
     display: grid;
-    align-items: center;
-    gap: clamp(1.25rem, 4vw, 3rem);
-}
-
-.layers-copy {
-    position: relative;
-    z-index: 2;
-    min-width: 0;
-    text-align: center;
-}
-
-.layers-company {
-    margin-bottom: 1rem;
-    color: var(--color-sage);
-    font-size: 0.875rem;
-    font-weight: 520;
-    letter-spacing: 0.025em;
-}
-
-.layers-headline {
-    font-family: var(--font-display);
-    font-size: clamp(2.35rem, 8.1vw, 4.45rem);
-    font-weight: 380;
-    letter-spacing: -0.05em;
-    line-height: 1.04;
-    overflow-wrap: anywhere;
-}
-
-.layers-headline > span {
-    display: block;
+    min-height: 100svh;
     overflow: hidden;
-    padding-bottom: 0.065em;
+    isolation: isolate;
+    background: var(--hero-background);
+    color: #fff;
 }
 
-.layers-headline [data-hero-line] {
-    display: block;
-    width: fit-content;
-    margin-inline: auto;
-    padding-inline-end: 0.06em;
-    background: var(--site-headline);
-    background-clip: text;
-    color: transparent;
-}
-
-.layers-intro {
-    max-width: 30rem;
-    margin: 1.35rem auto 0;
-    color: var(--color-muted);
-    font-size: clamp(1rem, 1.35vw, 1.17rem);
-    font-weight: 390;
-    line-height: 1.55;
-    text-wrap: pretty;
-}
-
-.layers-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
-    margin-top: 1.65rem;
-}
-
-.layers-stats {
-    display: flex;
-    justify-content: center;
-    gap: clamp(1.1rem, 2.8vw, 1.8rem);
-    margin-top: 1.8rem;
-}
-
-.layers-stats > div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    text-align: left;
-}
-
-.layers-stats > div + div {
-    padding-inline-start: clamp(1.1rem, 2.8vw, 1.8rem);
-    border-inline-start: 1px solid var(--site-border);
-}
-
-.layers-stats dt {
-    color: var(--color-muted);
-    font-size: 0.88rem;
-}
-
-.layers-stats dd {
-    order: -1;
-    font: 420 1.95rem/1 var(--font-display);
-    letter-spacing: -0.04em;
-}
-
-.layers-stage {
-    position: relative;
-    width: min(100%, 38rem);
-    aspect-ratio: 1.03;
-    justify-self: center;
-}
-
-.layers-profile-image {
-    position: absolute;
-    inset: 4% 4%;
-    width: 92%;
-    height: 92%;
-    object-fit: cover;
-    opacity: 0.42;
-    mask-image: radial-gradient(ellipse, #000 16%, transparent 74%);
-}
-
-.layers-artwork {
-    position: absolute;
-    inset: -6%;
-    overflow: hidden;
-    mask-image: radial-gradient(
-        ellipse closest-side,
-        #000 66%,
-        rgb(0 0 0 / 0.96) 78%,
-        transparent 100%
-    );
-    mix-blend-mode: screen;
-    pointer-events: none;
-}
-
+.layers-artwork,
+.layers-artwork::after,
 .layers-artwork img,
 .layers-artwork video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+}
+
+.layers-artwork {
+    z-index: -1;
+    pointer-events: none;
+}
+
+.layers-artwork img,
+.layers-artwork video {
+    object-fit: cover;
+    object-position: 51% 8%;
 }
 
 .layers-artwork video {
     opacity: 0;
+    transition: opacity 900ms linear;
 }
 
-.layers-artwork[data-playing] video {
+.layers-artwork video.is-active[data-playing] {
     opacity: 1;
 }
 
-:root[data-theme='light'] .layers-artwork {
-    mix-blend-mode: multiply;
-    filter: invert(1) hue-rotate(180deg);
-}
-
-.layers-feature {
-    position: absolute;
+.layers-artwork video.is-incoming {
     z-index: 1;
+}
+
+.layers-artwork::after {
+    z-index: 2;
+    content: '';
+    background:
+        linear-gradient(
+            180deg,
+            #090610de,
+            #100a201a 25%,
+            #100a2059 62%,
+            #100a20 100%
+        ),
+        radial-gradient(ellipse at center, #100a2099, transparent 76%);
+}
+
+.layers-inner {
     display: grid;
-    width: min(80%, 16.15rem);
-    min-height: 5.7rem;
-    grid-template-columns: 2.2rem minmax(0, 1fr);
-    align-items: start;
-    gap: 0.65rem;
-    padding: 0.8rem;
-    border-radius: 0.75rem;
-    font-size: 0.84rem;
-    font-weight: 480;
-    line-height: 1.4;
-    text-wrap: pretty;
-    transition: border-color 180ms;
+    grid-template-rows: 1fr;
+    align-items: center;
+    padding-block: clamp(8rem, 16vh, 12rem) 2.25rem;
 }
 
-.layers-feature:hover {
-    border-color: color-mix(in srgb, var(--color-sage) 50%, transparent);
+.layers-copy {
+    width: min(100%, 65rem);
+    margin-inline: auto;
+    text-align: center;
 }
 
-.layers-benchmark {
-    top: 6%;
-    left: 0;
+.layers-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 7vw, 6.5rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
 }
 
-.layers-bastion {
-    right: 0;
-    bottom: 4%;
-}
-
-.layers-icon {
-    display: grid;
-    width: 2.2rem;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid rgb(165 238 228 / 0.19);
-    border-radius: 0.43rem;
-    background: rgb(174 249 231 / 0.065);
-    color: var(--color-sage);
-}
-
-.layers-icon svg {
-    width: 64%;
-    height: 64%;
-}
-
-.layers-feature-kicker {
+.layers-headline > span,
+.layers-headline [data-hero-line] {
     display: block;
-    margin-bottom: 0.22rem;
-    color: var(--color-sage);
-    font-weight: 540;
+}
+
+.layers-headline > span {
+    overflow: hidden;
+    padding: 0.075em 0 0.14em;
+    margin-block-end: -0.14em;
+}
+
+.layers-headline > span + span {
+    color: #d1baff;
+}
+
+.layers-intro {
+    max-width: 45ch;
+    margin: 1.5rem auto 0;
+    color: #f2eaf8;
+    font-size: clamp(1rem, 1.6vw, 1.175rem);
+    line-height: 1.65;
+}
+
+.layers-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.layers-actions .studio-action-primary {
+    background: #decfff;
+    color: #281348;
+}
+
+.layers-actions .studio-action-secondary {
+    border-color: #ffffff38;
+    background: #1a1229b0;
+    color: white;
 }
 
 .layers-technologies {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.45rem clamp(1.25rem, 3.8vw, 3.5rem);
-    color: var(--color-muted);
-    font: 680 clamp(1rem, 2.1vw, 1.55rem)/1.2 var(--font-display);
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+    color: #d3c5df;
+    font: 0.75rem var(--font-mono);
 }
 
-@media (min-width: 62rem) {
+.layers-services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 1.6rem;
+    margin-top: clamp(2.5rem, 8vh, 6rem);
+    border-top: 1px solid #e8dbff38;
+    padding-top: 1rem;
+}
+
+.layers-services a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.25rem;
+    color: #eee5ff;
+    font-size: 0.875rem;
+}
+
+.layers-services a:hover,
+.layers-services a span {
+    color: #cebcff;
+}
+
+@media (max-width: 48rem) {
     .layers-inner {
-        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-        gap: clamp(0.7rem, 2.1vw, 2rem);
+        padding-block: 7rem 1.5rem;
     }
 
-    .layers-copy {
-        text-align: left;
+    .layers-artwork img,
+    .layers-artwork video {
+        object-position: center;
     }
 
-    .layers-headline {
-        font-size: clamp(3.2rem, 5.5vw, 5.85rem);
+    .layers-services {
+        gap: 0.25rem 1rem;
     }
+}
 
-    .layers-headline [data-hero-line],
-    .layers-intro {
-        margin-inline: 0;
-    }
-
-    .layers-actions,
-    .layers-stats {
-        justify-content: flex-start;
-    }
-
-    .layers-stage {
-        width: min(109%, 42rem);
-    }
-
-    .layers-benchmark {
-        top: 15%;
-        left: 1%;
-    }
-
-    .layers-bastion {
-        right: 0;
-        bottom: 9%;
+@media (prefers-reduced-motion: reduce) {
+    .layers-artwork video {
+        visibility: hidden;
+        transition: none;
     }
 }

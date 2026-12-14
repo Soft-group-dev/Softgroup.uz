@@ -14,7 +14,7 @@ test('renders the Softgroup company website in the requested language', function
         ->assertSee('lang="'.$language.'"', false)
         ->assertSeeText($heading)
         ->assertSee($workUrl)
-        ->assertSee('data-src="'.asset('media/softgroup-layers.mp4').'"', false)
+        ->assertSee('data-src="'.config('portfolio.hero_video').'"', false)
         ->assertSee('href="#service-2"', false)
         ->assertSee('id="service-2"', false)
         ->assertSeeInOrder([

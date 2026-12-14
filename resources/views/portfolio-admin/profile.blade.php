@@ -3,7 +3,14 @@
 @section('title', __('admin.profile'))
 
 @section('content')
-    <div class="page-top softgroup-spotlight"><h1>{{ __('admin.profile') }}</h1></div>
+    <div class="page-top softgroup-spotlight">
+        <h1>{{ __('admin.profile') }}</h1>
+        <nav class="actions" aria-label="{{ __('admin.profile') }}">
+            <a class="button secondary" href="#company-details">{{ __('admin.company_details') }}</a>
+            <a class="button secondary" href="#section-visibility">{{ __('admin.section_visibility') }}</a>
+            <a class="button secondary" href="#site-logo-title">{{ __('admin.logo') }}</a>
+        </nav>
+    </div>
     <section id="section-visibility" class="panel admin-form media-settings" aria-labelledby="section-visibility-title">
         <h2 id="section-visibility-title">{{ __('admin.section_visibility') }}</h2>
         @error('visible')<p class="error" role="alert">{{ $message }}</p>@enderror
@@ -77,10 +84,10 @@
     <form class="admin-form" method="POST" action="{{ route('portfolio-admin.profile.update') }}">
         @csrf
         @method('PUT')
-        <section class="panel">
-            <h2>{{ __('admin.shared') }}</h2>
+        <section id="company-details" class="panel">
+            <h2>{{ __('admin.company_details') }}</h2>
             <div class="form-grid">
-                @include('portfolio-admin.fields', ['prefix' => 'details', 'fields' => $fields['details'], 'values' => $profile->details])
+                @include('portfolio-admin.fields', ['prefix' => 'details', 'fields' => $fields['details'], 'values' => $sharedDetails])
             </div>
         </section>
         @include('portfolio-admin.translations', ['translatedFields' => $fields['translations'], 'translations' => $profile->translations])

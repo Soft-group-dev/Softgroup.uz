@@ -94,9 +94,11 @@ class PortfolioController extends Controller
     /** @return array<string, bool|string|array{html: string}|null> */
     private function site(PortfolioProfile $profile): array
     {
-        return array_replace($profile->localized(), [
+        $site = $profile->localized();
+
+        return array_replace($site, [
+            'telegram_url' => $site['telegram_url'] ?? config('portfolio.telegram_url'),
             'resume' => $profile->resumeVisible() ? $profile->resumeUrl() : null,
-            'about_photo' => $profile->aboutPhotoVisible() ? route('portfolio.photo.show') : null,
             'logo' => $profile->logoUrl(),
         ]);
     }

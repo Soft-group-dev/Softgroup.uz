@@ -5,6 +5,7 @@
         ? route('portfolio-admin.entries.update', $scope + ['entry' => $entry])
         : route('portfolio-admin.entries.store', $scope);
     $isProject = $section === \App\Enums\PortfolioSection::Projects;
+    $importProject = $isProject && !$entry->exists;
     $gallery = $isProject ? $entry->galleryItems() : [];
     $entryFields = ['position' => 'position'];
     if ($isProject) {
@@ -73,8 +74,15 @@
                 @endif
             </div>
         </section>
+        @if ($importProject)
+            @include('portfolio-admin.project-import')
+        @endif
         @if ($isProject)
             @include('portfolio-admin.project-applications', ['entry' => $entry])
+            @if ($importProject)
+                <details @if ($errors->has('section_visibility') || $errors->has('section_visibility.*')) open @endif>
+                    <summary class="button secondary">{{ __('admin.section_visibility') }}</summary>
+            @endif
             <section class="panel" aria-labelledby="project-visibility-title">
                 <h2 id="project-visibility-title">{{ __('admin.section_visibility') }}</h2>
                 @error('section_visibility')<p class="error" role="alert">{{ $message }}</p>@enderror
@@ -90,7 +98,15 @@
                 </div>
             </section>
         @endif
+        @if ($importProject)
+            </details>
+            <details id="translation-review" @if (!old('translations')) hidden @elseif ($errors->has('translations.*')) open @endif>
+                <summary class="button secondary">{{ __('admin.import_review') }}</summary>
+        @endif
         @include('portfolio-admin.translations', ['translatedFields' => $section->translatedFields(), 'translations' => $entry->translations])
+        @if ($importProject)
+            </details>
+        @endif
         <div><button class="button primary" type="submit">{{ __('admin.save') }}</button></div>
     </form>
 @endsection

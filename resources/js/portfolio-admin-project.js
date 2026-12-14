@@ -1,3 +1,4 @@
+import { parseProject, template } from './project-translations.js';
 const transliteration = {
     а: 'a',
     б: 'b',
@@ -84,4 +85,59 @@ if (slug?.form) {
     });
 
     updateSlug();
+}
+
+const upload = document.querySelector('#project-import');
+if (upload) {
+    const { invalid, success, confirm } = upload.dataset;
+    const locales = JSON.parse(upload.dataset.locales);
+    const fields = JSON.parse(upload.dataset.fields);
+    const status = document.querySelector('#import-status');
+    const sample = JSON.stringify(template(locales, fields), null, 2);
+    document.querySelector('#project-template').href =
+        'data:text/plain;charset=utf-8,' + encodeURIComponent(sample);
+
+    upload.addEventListener('change', async () => {
+        const file = upload.files[0];
+        if (!file) return;
+        upload.value = '';
+        upload.disabled = true;
+        status.textContent = '';
+        status.classList.remove('error');
+        try {
+            if (!/\.txt$/i.test(file.name) || file.size > 1024 * 1024)
+                throw Error();
+            const text = new TextDecoder('utf-8', { fatal: true }).decode(
+                await file.arrayBuffer(),
+            );
+            const values = parseProject(JSON.parse(text), locales, fields);
+            const changes = Array.from(values, ([id, value]) => [
+                document.getElementById(id),
+                value,
+            ]);
+            const occupied = changes.some(
+                ([field]) =>
+                    field.portfolioEditor?.getData() ?? field.value.trim(),
+            );
+            if (occupied && !window.confirm(confirm)) return;
+            for (const [field, value] of changes) {
+                field.removeAttribute('data-ckeditor-html');
+                field.value = value;
+                field.dispatchEvent(new Event('project-import'));
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            upload.required = false;
+            document.querySelector('#translation-review').hidden = false;
+            status.textContent = file.name + ' — ' + success;
+        } catch (error) {
+            status.classList.add('error');
+            status.textContent =
+                invalid +
+                (error.constructor === Error && error.message
+                    ? ' (' + error.message + ')'
+                    : '');
+        } finally {
+            upload.disabled = false;
+        }
+    });
 }

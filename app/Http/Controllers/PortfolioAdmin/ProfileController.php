@@ -16,9 +16,13 @@ class ProfileController
     {
         $profile = PortfolioProfile::findOrNew(PortfolioProfile::SINGLETON_ID);
 
+        $details = $profile->details;
+        $details['telegram_url'] ??= config('portfolio.telegram_url');
+
         return view('portfolio-admin.profile', [
             'profile' => $profile,
             'fields' => config('portfolio.profile'),
+            'sharedDetails' => $details,
             'logoUrl' => $profile->logoUrl(),
         ]);
     }

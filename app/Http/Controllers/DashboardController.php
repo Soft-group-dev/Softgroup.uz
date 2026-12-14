@@ -21,7 +21,9 @@ class DashboardController extends Controller
             ->selectRaw('section, COUNT(*) AS total')->groupBy('section')->pluck('total', 'section');
 
         return Inertia::render('dashboard', [
-            'siteName' => $profile->details['name'] ?? null,
+            'siteName' => $profile->details['name'] ?? 'Softgroup',
+            'visibleSections' => count(array_filter($profile->sectionVisibility())),
+            'publishedContent' => (int) $activeEntries->sum(),
             'activeEntries' => (object) $activeEntries->map(fn ($count): int => (int) $count)->all(),
         ]);
     }

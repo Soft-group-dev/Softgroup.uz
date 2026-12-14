@@ -1,11 +1,21 @@
 <?php
 
 return [
+    'import_review' => 'Проверить и изменить переводы',
+    'import_title' => 'Импорт переводов из TXT',
+    'import_help' => 'Выберите один TXT для UZ, EN и RU (JSON, до 1 МБ).',
+    'import_template' => 'Скачать шаблон TXT',
+    'import_invalid' => 'Проверьте файл. Нужен TXT в UTF-8 по шаблону, до 1 МБ.',
+    'import_confirm' => 'Заменить все введённые переводы данными из файла?',
+    'import_success' => 'Все три языка загружены. Проверьте текст и сохраните.',
     'title' => 'Панель Softgroup',
     'dashboard' => 'Панель управления',
     'site' => 'Открыть сайт',
     'logout' => 'Выйти',
     'language' => 'Язык интерфейса',
+    'company_details' => 'Компания и контакты',
+    'visible_sections' => 'Видимые разделы',
+    'published_content' => 'Активные материалы',
     'profile' => 'Настройки сайта',
     'list' => 'Список',
     'add' => 'Добавить',
@@ -63,6 +73,8 @@ return [
         'principles' => 'Принципы',
     ],
     'field' => [
+        'telegram_url' => 'Ссылка на Telegram',
+        'hero_cta' => 'Текст основной кнопки на главной',
         'name' => 'Название',
         'short' => 'Короткое имя',
         'email' => 'Публичный email',

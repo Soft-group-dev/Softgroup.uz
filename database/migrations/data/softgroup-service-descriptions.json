@@ -1,0 +1,106 @@
+{
+    "softgroup-service-web-platforms": {
+        "uz": {
+            "summary": "Kompaniya sayti yoki ichki tizimni vazifangizga moslab ishlab chiqamiz. Sayt tuzilmasi va dizaynidan boshlab sinov va ishga tushirishgacha loyihani olib boramiz.",
+            "items": [
+                "Kompaniya saytlari, xizmatlar katalogi va murojaat shakllari.",
+                "Ta’lim platformalari, shaxsiy kabinetlar va boshqaruv panellari.",
+                "Mobil qurilmalarga mos tartib, kontentni tahrirlash va foydalanuvchi rollari."
+            ]
+        },
+        "en": {
+            "summary": "We build company websites and internal platforms around your requirements, from structure and design through testing and launch.",
+            "items": [
+                "Company sites, service catalogs, and inquiry forms.",
+                "Education platforms, user portals, and administrative dashboards.",
+                "Responsive layouts, content editing, and role-based access."
+            ]
+        },
+        "ru": {
+            "summary": "Разрабатываем корпоративные сайты и внутренние платформы под задачи компании. Ведём проект от структуры и дизайна до тестирования и запуска.",
+            "items": [
+                "Корпоративные сайты, каталоги услуг и формы обратной связи.",
+                "Образовательные платформы, личные кабинеты и панели управления.",
+                "Адаптивная вёрстка, редактирование контента и доступ по ролям."
+            ]
+        }
+    },
+    "softgroup-service-automation": {
+        "uz": {
+            "summary": "Qo‘lda bajariladigan takroriy ishlarni tahlil qilib, ularni bitta boshqariladigan jarayonga o‘tkazamiz. Kerakli ma’lumotlar va holatlar xodimlarga bir joyda ko‘rinadi.",
+            "items": [
+                "Arizalarni qabul qilish, mas’ul xodimga yo‘naltirish va tasdiqlash.",
+                "Ichki tizimlarni API orqali bog‘lash va ma’lumot almashishni yo‘lga qo‘yish.",
+                "Hisobotlarni tayyorlash, holat bo‘yicha eslatmalar va bildirishnomalar."
+            ]
+        },
+        "en": {
+            "summary": "We review repetitive manual tasks and turn them into a managed workflow. Staff can see the information they need and track each item’s status in one place.",
+            "items": [
+                "Request intake, assignment, and approval workflows.",
+                "API integrations and data exchange between existing systems.",
+                "Report generation, reminders, and status notifications."
+            ]
+        },
+        "ru": {
+            "summary": "Разбираем повторяющиеся ручные операции и объединяем их в управляемый процесс. Сотрудники видят нужные данные и статус каждой задачи в одном месте.",
+            "items": [
+                "Приём заявок, назначение ответственных и согласование.",
+                "Интеграция существующих систем через API и обмен данными.",
+                "Подготовка отчётов, напоминания и уведомления о статусе."
+            ]
+        }
+    },
+    "softgroup-service-ai": {
+        "uz": {
+            "summary": "Kompaniyangiz hujjatlari va bilim bazasi bilan ishlaydigan sun’iy intellekt vositalarini yaratamiz. Avval tegishli ma’lumot va sinov vazifalarini tanlaymiz, so‘ng yechimni ish jarayoniga ulaymiz.",
+            "items": [
+                "Ichki hujjatlar, yo‘riqnomalar va tez-tez beriladigan savollar bo‘yicha qidiruv.",
+                "Bilim bazasiga tayangan savol-javob yordamchilari.",
+                "Matnlarni mavzu bo‘yicha ajratish va qisqa mazmunini tayyorlash."
+            ]
+        },
+        "en": {
+            "summary": "We build AI tools that work with your company’s documents and knowledge base. We select the relevant data and test cases before integrating the tool into your workflow.",
+            "items": [
+                "Search across internal documents, guides, and FAQs.",
+                "Question-answering assistants grounded in your knowledge base.",
+                "Text categorization and summarization."
+            ]
+        },
+        "ru": {
+            "summary": "Создаём инструменты ИИ для работы с документами и базой знаний компании. Сначала подбираем данные и сценарии для проверки, затем встраиваем решение в рабочий процесс.",
+            "items": [
+                "Поиск по внутренним документам, инструкциям и частым вопросам.",
+                "Помощники для ответов на вопросы по базе знаний.",
+                "Классификация текстов по темам и подготовка кратких сводок."
+            ]
+        }
+    },
+    "softgroup-service-support": {
+        "uz": {
+            "summary": "Ishlab turgan sayt yoki tizimni ko‘rib chiqamiz, muammolar sababini aniqlaymiz va yangilash ishlarini ustuvorlik bo‘yicha rejalashtiramiz.",
+            "items": [
+                "Nosozliklarni tashxislash, tuzatish va o‘zgarishlarni sinash.",
+                "Kutubxonalarni yangilash hamda yuklanish tezligini tekshirish.",
+                "Yangi funksiyalar qo‘shish va tizimni ishlatish bo‘yicha yo‘riqnoma tayyorlash."
+            ]
+        },
+        "en": {
+            "summary": "We review your existing website or platform, identify the causes of issues, and plan improvements in order of priority.",
+            "items": [
+                "Defect diagnosis, fixes, and testing of changes.",
+                "Dependency updates and page-load performance checks.",
+                "Feature additions and operating guides for your team."
+            ]
+        },
+        "ru": {
+            "summary": "Проверяем действующий сайт или платформу, выявляем причины проблем и планируем работы по приоритетам.",
+            "items": [
+                "Диагностика и исправление ошибок, проверка изменений.",
+                "Обновление зависимостей и проверка скорости загрузки.",
+                "Добавление функций и подготовка инструкций для команды."
+            ]
+        }
+    }
+}

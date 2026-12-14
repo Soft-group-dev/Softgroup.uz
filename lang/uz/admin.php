@@ -1,11 +1,21 @@
 <?php
 
 return [
+    'import_review' => 'Tarjimalarni ko‘rish va tahrirlash',
+    'import_title' => 'Tarjimalarni TXT fayldan yuklash',
+    'import_help' => 'UZ, EN va RU matnlarini bitta TXT faylda tanlang (JSON, 1 MB gacha).',
+    'import_template' => 'TXT shablonni yuklab olish',
+    'import_invalid' => 'Faylni tekshiring. UTF-8 formatidagi TXT fayl shablonga mos va 1 MB dan kichik bo‘lishi kerak.',
+    'import_confirm' => 'Kiritilgan tarjimalar fayldagi qiymatlar bilan almashtirilsinmi?',
+    'import_success' => 'Uchala til ham to‘ldirildi. Matnlarni tekshirib, saqlang.',
     'title' => 'Softgroup boshqaruvi',
     'dashboard' => 'Boshqaruv paneli',
     'site' => 'Saytni ko‘rish',
     'logout' => 'Chiqish',
     'language' => 'Interfeys tili',
+    'company_details' => 'Kompaniya va aloqa',
+    'visible_sections' => 'Ko‘rinadigan bo‘limlar',
+    'published_content' => 'Faol materiallar',
     'profile' => 'Sayt sozlamalari',
     'list' => 'Ro‘yxat',
     'add' => 'Qo‘shish',
@@ -63,6 +73,8 @@ return [
         'principles' => 'Tamoyillar',
     ],
     'field' => [
+        'telegram_url' => 'Telegram havolasi',
+        'hero_cta' => 'Bosh sahifadagi asosiy tugma matni',
         'name' => 'Nomi',
         'short' => 'Brendning qisqa nomi',
         'email' => 'Ommaviy email',

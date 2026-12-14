@@ -22,6 +22,8 @@ export type PortfolioAdminNavigation = {
     list: string;
     add: string;
     edit: string;
+    visibleSections: string;
+    publishedContent: string;
     activeEntries: string;
     sections: { id: string; title: string }[];
 };

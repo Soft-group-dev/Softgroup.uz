@@ -1,0 +1,252 @@
+.softgroup-home {
+    --home-accent: #d1baff;
+    --home-surface: #130e20;
+    --home-panel: #1b1329;
+    --home-base: #100a20;
+    --home-line: #b994ff33;
+    --home-glow: #9259e735;
+    --color-forest: var(--home-panel);
+    --color-emerald: var(--home-line);
+    --color-sage: var(--home-accent);
+    --site-border: var(--home-line);
+    --site-glass: color-mix(in srgb, var(--home-panel) 70%, transparent);
+    --site-violet-glow: var(--home-glow);
+    background: var(--home-base);
+}
+
+:root[data-theme='light'] .softgroup-home {
+    --home-accent: #623aa0;
+    --home-surface: #f7f2fd;
+    --home-panel: #fcf9ff;
+    --home-base: #fffaff;
+    --home-glow: #b28af433;
+    --home-line: #6a43943b;
+}
+
+.softgroup-home .studio-section {
+    padding-block: clamp(3.75rem, 8vw, 7.5rem);
+    border-top-color: var(--home-line);
+}
+
+.softgroup-home .studio-section .h-lg {
+    color: var(--color-ivory);
+    background: none;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+.home-section-heading p {
+    max-width: 34ch;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+}
+
+.home-services {
+    display: grid;
+    gap: clamp(1.75rem, 5vw, 5rem);
+}
+
+.home-service-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.softgroup-home .studio-service {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--home-line);
+    border-radius: 1.1rem;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            var(--home-glow),
+            transparent 62%
+        ),
+        var(--home-surface);
+}
+
+.softgroup-home .studio-service h3 {
+    color: var(--home-accent);
+}
+
+.home-section-title {
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.softgroup-home .studio-work {
+    background:
+        radial-gradient(ellipse at 85% 0%, var(--home-glow), transparent 55%),
+        var(--home-surface);
+}
+
+.softgroup-home .studio-projects {
+    --project-tone: #b493f4;
+}
+
+.softgroup-home .studio-project {
+    box-shadow: none;
+    background: var(--home-panel);
+}
+
+.softgroup-home .studio-project:hover,
+.softgroup-home .studio-project:focus-within {
+    border-color: var(--home-accent);
+}
+
+.softgroup-home .studio-project-placeholder {
+    background:
+        radial-gradient(ellipse at center, var(--home-glow), transparent 70%),
+        var(--home-surface);
+}
+
+.softgroup-home .studio-project-placeholder span {
+    --orbit-angle: -24deg;
+    --orbit-duration: 8s;
+    --orbit-delay: -2s;
+    width: min(56%, 15rem);
+    aspect-ratio: 2.4;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    transform: rotate(var(--orbit-angle));
+}
+
+.softgroup-home .studio-project-placeholder span:nth-child(2) {
+    --orbit-angle: 24deg;
+    --orbit-duration: 10s;
+    --orbit-delay: -5s;
+}
+
+.softgroup-home .studio-project-placeholder span:nth-child(3) {
+    --orbit-angle: 68deg;
+    --orbit-duration: 12s;
+    --orbit-delay: -8s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .softgroup-home .studio-project-placeholder span {
+        animation: project-orbit-tilt var(--orbit-duration) ease-in-out
+            var(--orbit-delay) infinite;
+    }
+}
+
+@keyframes project-orbit-tilt {
+    0%,
+    100% {
+        transform: rotate(var(--orbit-angle)) rotateY(-47deg);
+        opacity: 0.64;
+    }
+
+    50% {
+        transform: rotate(calc(var(--orbit-angle) + 18deg)) rotateY(43deg)
+            scale(1.1);
+        opacity: 1;
+    }
+}
+
+.softgroup-home .studio-about,
+.softgroup-home .studio-tech,
+.softgroup-home .studio-step {
+    box-shadow: none;
+    background:
+        linear-gradient(150deg, var(--home-glow), transparent 70%),
+        var(--home-panel);
+}
+
+.softgroup-home .studio-contact {
+    border: 1px solid #dfc9ff46;
+    background: #120a20;
+    color: #fff;
+    text-align: center;
+}
+
+.softgroup-home .studio-contact .h-lg {
+    margin-inline: auto;
+    color: #fff;
+}
+
+.softgroup-home .studio-contact::before {
+    display: none;
+}
+
+.home-contact-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+}
+
+.home-contact-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+}
+
+.home-contact-art canvas {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.home-contact-art::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#100a2080, #100a20ea);
+    content: '';
+}
+
+.softgroup-home .studio-contact .studio-action-primary {
+    background: #decfff;
+    color: #281348;
+}
+
+.softgroup-home .studio-contact .studio-action-secondary {
+    border-color: #ffffff45;
+    background: #211632c9;
+    color: #fff;
+}
+
+.softgroup-home .studio-contact [data-copy-email] {
+    color: #e3d7f2;
+}
+
+.softgroup-home + .studio-footer {
+    border-top: 1px solid #b994ff33;
+    background: var(--color-obsidian);
+}
+
+.home-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+}
+
+.home-footer-links a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.home-footer-links a:hover {
+    color: var(--color-ivory);
+}
+
+@media (min-width: 42rem) {
+    .home-service-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 70rem) {
+    .home-services {
+        grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.3fr);
+        align-items: start;
+    }
+}
